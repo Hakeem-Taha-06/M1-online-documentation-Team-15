@@ -144,7 +144,29 @@
     [8, 99, 1.8, ln(500, 356, 500, 468, 'w hot') + tx(500, 150, 'ONE COMMON', 'middle', 'ts') + tx(500, 168, 'GROUND', 'middle', 'ts')]
   ];
 
-  var html = board;
+  // The drawing carries its own styles, so it still renders if style.css is stale or missing.
+  var drawingCss =
+    '<style>' +
+    '#buildSvg .board{fill:#efe1b4;stroke:#b8893a;stroke-width:3}' +
+    '#buildSvg .rail{stroke-width:6;stroke-linecap:round;opacity:.35}' +
+    '#buildSvg .rail.vr{stroke:#a63a24}#buildSvg .rail.gnd{stroke:#2d5a86}' +
+    '#buildSvg .part{--ink:#3b2415;opacity:0;transition:opacity .6s ease}' +
+    '#buildSvg .part.on{opacity:1}' +
+    '#buildSvg .part.new{--ink:#a63a24;filter:drop-shadow(0 0 4px rgba(242,178,76,.95))}' +
+    '#buildSvg .w{fill:none;stroke:var(--ink,#3b2415);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}' +
+    '#buildSvg .w.bar,#buildSvg .w.band{stroke-width:5}' +
+    '#buildSvg .w.dim{stroke-width:2;stroke:#6b4d1a}' +
+    '#buildSvg .w.dash{stroke-width:2.5;stroke-dasharray:7 6;stroke:#6b4d1a}' +
+    '#buildSvg .w.tp{stroke:#a63a24;stroke-width:3}' +
+    '#buildSvg .w.hot{stroke:#f2b24c;stroke-width:7;opacity:.75}' +
+    '#buildSvg .f{fill:var(--ink,#3b2415);stroke:none}' +
+    '#buildSvg .t{fill:var(--ink,#3b2415);font:700 17px "Courier Prime",monospace}' +
+    '#buildSvg .ts{fill:var(--ink,#3b2415);font:700 14px "Courier Prime",monospace}' +
+    '#buildSvg .zone{fill:#8a6c40;font:700 13px "Courier Prime",monospace;letter-spacing:.25em}' +
+    '@media (prefers-reduced-motion:reduce){#buildSvg .part{transition:none}}' +
+    '</style>';
+
+  var html = drawingCss + board;
   parts.forEach(function (p, i) {
     html += '<g class="part" data-i="' + i + '">' + p[3] + '</g>';
   });

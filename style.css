@@ -537,26 +537,6 @@ tbody th[scope="row"] { text-align: left; }
   border-radius: 6px;
   background: #14100c;
 }
-.builder-stage .board { fill: #efe1b4; stroke: var(--brass); stroke-width: 3; }
-.builder-stage .rail { stroke-width: 6; stroke-linecap: round; opacity: .35; }
-.builder-stage .rail.vr { stroke: var(--red); }
-.builder-stage .rail.gnd { stroke: #2d5a86; }
-.builder-stage .part { --ink: #3b2415; opacity: 0; transition: opacity .6s ease; }
-.builder-stage .part.on { opacity: 1; }
-.builder-stage .part.new { --ink: #a63a24; filter: drop-shadow(0 0 4px rgba(242,178,76,.95)); }
-.builder-stage .w { fill: none; stroke: var(--ink, #3b2415); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.builder-stage .w.bar { stroke-width: 5; }
-.builder-stage .w.band { stroke-width: 5; }
-.builder-stage .w.dim { stroke-width: 2; stroke: #6b4d1a; }
-.builder-stage .w.dash { stroke-width: 2.5; stroke-dasharray: 7 6; stroke: #6b4d1a; }
-.builder-stage .w.tp { stroke: var(--red); stroke-width: 3; }
-.builder-stage .w.hot { stroke: var(--amber); stroke-width: 7; opacity: .75; }
-.builder-stage .part .w.hot { stroke: var(--amber); }
-.builder-stage .f { fill: var(--ink, #3b2415); stroke: none; }
-.builder-stage .t { fill: var(--ink, #3b2415); font: 700 17px "Courier Prime", monospace; }
-.builder-stage .ts { fill: var(--ink, #3b2415); font: 700 14px "Courier Prime", monospace; }
-.builder-stage .zone { fill: #8a6c40; font: 700 13px "Courier Prime", monospace; letter-spacing: .25em; }
-
 .builder-caption { padding: .9rem 1.3rem 0; color: var(--cream); min-height: 15rem; }
 .builder-count {
   margin: 0;
@@ -610,9 +590,6 @@ tbody th[scope="row"] { text-align: left; }
   .builder-caption { min-height: 0; padding: .8rem .9rem 0; }
   .builder-controls { padding: .6rem .9rem 1rem; }
   .builder-dots { margin-left: 0; width: 100%; justify-content: center; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .builder-stage .part { transition: none; }
 }
 
 /* ===== Photo layouts ===== */

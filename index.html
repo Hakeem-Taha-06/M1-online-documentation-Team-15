@@ -24,8 +24,8 @@
 
 <!-- ============ MILESTONE TABS ============ -->
 <nav class="tabs" id="tabs" aria-label="Milestones">
-  <a href="#milestone-1" data-tab="milestone-1">Milestone 1 · Tuner and detector</a>
-  <a href="#milestone-2" data-tab="milestone-2">Milestone 2</a>
+  <a href="#milestone-1" data-tab="milestone-1">Milestone 1<span class="sub"> · Tuner and detector</span></a>
+  <a href="#milestone-2" data-tab="milestone-2">Milestone 2<span class="sub"> · Amplifier</span></a>
 </nav>
 
 <main>
@@ -335,21 +335,404 @@
 <!-- ###################   MILESTONE 2   ############################ -->
 <!-- ################################################################ -->
 <div class="panel" id="milestone-2" data-panel>
-  <section class="page">
+
+  <nav class="presets presets-top" aria-label="Milestone 2 sections">
+    <a href="#m2-goal">1 · The goal</a>
+    <a href="#m2-build">2 · Build it</a>
+    <a href="#m2-journey">3 · The journey</a>
+    <a href="#m2-results">4 · Results</a>
+    <a href="#m2-next">5 · Lessons and next</a>
+  </nav>
+
+  <!-- ============ M2 · 1. GOAL ============ -->
+  <section id="m2-goal" class="page">
     <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
-    <p class="folio">Milestone 2</p>
-    <h2>Milestone 2</h2>
-    <p class="lead">This milestone is still ahead of us.</p>
+    <p class="folio">M2 · Page 1</p>
+    <h2>What Milestone 2 is</h2>
     <p>
-      Milestone 2 builds on the tuner and detector from <a href="#milestone-1">Milestone 1</a>. When it is done,
-      this tab will tell its story the same way: the goal, the journey and its challenges, the results and
-      the lessons.
+      M1 gave us a tank that picks one station and a detector that follows its peaks. But the detector's diode
+      needs a few tenths of a volt before it conducts well, and a station reaches the coil as millivolts or less.
+      Milestone 2 (M2) is <strong>board 1′</strong>: two common-emitter amplifier stages that multiply the station
+      by several hundred at the station's own frequency, <em>before</em> a detector of its own.
     </p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 820 190" role="img" aria-labelledby="m2blk-t m2blk-d">
+        <title id="m2blk-t">M2 block diagram</title>
+        <desc id="m2blk-d">M1's tank feeds a link coil and an RF gain control, then two common-emitter stages, then a detector with output at test point 3.</desc>
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#3b2415"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="#3b2415" stroke-width="2.5">
+          <rect x="10"  y="55" width="140" height="70" rx="6"/>
+          <rect x="210" y="55" width="150" height="70" rx="6"/>
+          <rect x="420" y="55" width="150" height="70" rx="6"/>
+          <rect x="630" y="55" width="180" height="70" rx="6"/>
+          <line x1="150" y1="90" x2="210" y2="90" marker-end="url(#arr2)"/>
+          <line x1="360" y1="90" x2="420" y2="90" marker-end="url(#arr2)"/>
+          <line x1="570" y1="90" x2="630" y2="90" marker-end="url(#arr2)"/>
+        </g>
+        <g font-family="Courier Prime, monospace" font-size="14" fill="#3b2415" text-anchor="middle">
+          <text x="80"  y="87">M1's tank</text><text x="80"  y="107">75 turns + C</text>
+          <text x="285" y="87">link + gain</text><text x="285" y="107">6 turns · 1k pot</text>
+          <text x="495" y="87">Q1 and Q2</text><text x="495" y="107">two CE stages</text>
+          <text x="720" y="87">detector</text><text x="720" y="107">1N4148 · 15k // 3.3n</text>
+          <text x="80"  y="42" font-weight="700">TP1</text>
+          <text x="600" y="78" font-weight="700">TP2</text>
+          <text x="720" y="42" font-weight="700">TP3</text>
+          <text x="180" y="150" font-style="italic">millivolts or less</text>
+          <text x="495" y="150" font-style="italic">hundreds of times larger</text>
+          <text x="720" y="150" font-style="italic">DC level, or the sound</text>
+        </g>
+      </svg>
+      <figcaption>Fig. 2 · M2 in the radio. TP1 is the top of M1's tank, TP2 is Q2's collector (the amplified station) and TP3 is the detector's output.</figcaption>
+    </figure>
+
+    <div class="two-col">
+      <div>
+        <h3>Bias with one resistor</h3>
+        <p>Each stage sets its own operating point with a single 100 kΩ from its collector to its base. Going round the loop from the supply rail:</p>
+        <p class="formula">I<sub>E</sub> = (V<sub>R</sub> − V<sub>BE</sub>) / (R<sub>C</sub> + R<sub>F</sub>/(β+1))</p>
+        <p>With V<sub>R</sub> = 3.9 V (4.5 V less about 0.15 V in the 1N5819 and about 0.5 V in the 220 Ω), V<sub>BE</sub> = 0.7 V and β = 100:</p>
+        <p class="formula">I<sub>E</sub> ≈ <b>1.07 mA</b> · V<sub>C</sub> = V<sub>BE</sub> + R<sub>F</sub>I<sub>B</sub> ≈ <b>1.76 V</b></p>
+        <p class="small">The bias holds itself: if I<sub>C</sub> grows, V<sub>C</sub> falls, and so does the base current through R<sub>F</sub>.</p>
+      </div>
+      <div>
+        <h3>The gain ceiling</h3>
+        <p>With g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub> and V<sub>T</sub> = 25 mV, one stage alone could give at most:</p>
+        <p class="formula">g<sub>m</sub> ≈ 42 mS · −g<sub>m</sub>R<sub>C</sub> ≈ <b>−85</b></p>
+        <p>Two stages would be (−85)² ≈ 7,200 at best. The real gain is lower: joined, each stage loads the one before it, and R<sub>F</sub> feeds part of the output back to the base. The lab asks for several hundred.</p>
+      </div>
+    </div>
+    <p class="small">The values from the lab sheet are used as given: we did not change any part.</p>
+  </section>
+
+  <!-- ============ M2 · 2. BUILD IT ============ -->
+  <section id="m2-build" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M2 · Page 2</p>
+    <h2>Build it yourself</h2>
+    <p class="lead">Press play, or step through. Each part appears in build order, with what it does and what to check.</p>
+
+    <div class="builder" id="builder" aria-label="Step-by-step build animation of board 1 prime">
+      <div class="builder-stage">
+        <svg id="buildSvg" viewBox="0 0 1560 520" role="img" aria-label="Layout map of board 1 prime, built up step by step"></svg>
+      </div>
+      <div class="builder-caption" aria-live="polite">
+        <p class="builder-count" id="bCount"></p>
+        <h4 id="bTitle"></h4>
+        <div class="body" id="bBody"></div>
+      </div>
+      <div class="builder-controls">
+        <button type="button" id="bPrev">◀ Back</button>
+        <button type="button" id="bPlay">▶ Play</button>
+        <button type="button" id="bNext">Next ▶</button>
+        <button type="button" id="bReset">Restart</button>
+        <div class="builder-dots" id="bDots"></div>
+      </div>
+    </div>
+    <p class="small">The drawing is a layout map: the schematic placed in the order you build it, signal in at the left and out at the right, between the supply rail (top) and the GND rail (bottom). Where each lead goes in the breadboard's rows is up to you, as long as it follows the layout rules in steps 1, 3 and 4.</p>
+
+    <details class="all-steps">
+      <summary>Read all the steps as plain text</summary>
+      <ol id="buildSteps">
+        <li>
+          <h4>The empty board</h4>
+          <div class="body">
+            <p>Lay the board out in a line: the signal enters at the left (IN) and leaves at the right (OUT). Run GND along one rail of the breadboard and the supply along the other. Some breadboards break their rails halfway along, so bridge the break with a jumper.</p>
+            <ul>
+              <li>Keep every lead short and flat on the board.</li>
+              <li>Leave at least ten rows between Q1's base and Q2's collector.</li>
+              <li>Run no wire from the output end back past Q1.</li>
+            </ul>
+            <p>Why: two neighbouring rows couple through a few picofarads, and less than one picofarad from Q2's collector back to Q1's base can make the board oscillate.</p>
+          </div>
+        </li>
+        <li data-cx="330">
+          <h4>Power entry</h4>
+          <div class="body">
+            <p>The three AA cells (4.5 V) enter through a 1N5819 Schottky diode with its band, the cathode, towards the circuit. If the cells go in backwards the diode blocks the current, so a board that draws nothing may simply have its cells reversed. After the diode comes the 220 Ω, then the supply rail.</p>
+            <ul>
+              <li>10 µF: stripe, its negative lead, to GND.</li>
+              <li>100 nF: between the supply rail and GND, next to the 10 µF.</li>
+              <li>Put both where the supply enters its rail.</li>
+              <li>Expect the rail at about 3.9 V: roughly 0.15 V is lost in the diode and 0.5 V in the 220 Ω.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="800">
+          <h4>Stage 1: the first amplifier</h4>
+          <div class="body">
+            <p>Q1 is a 2N3904. Seen from its flat face with the leads down, the emitter, base and collector run left to right. The emitter goes to GND. A 2 kΩ runs from the supply rail to the collector, and a single 100 kΩ from the collector to the base sets the bias.</p>
+            <ul>
+              <li>By hand: I<sub>E</sub> ≈ 1.07 mA and V<sub>C</sub> ≈ 1.76 V.</li>
+              <li>The bias holds itself: more collector current lowers V<sub>C</sub>, which lowers the base current through the 100 kΩ.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="640">
+          <h4>The input: link and RF gain control</h4>
+          <div class="body">
+            <p>The link, six turns of hook-up wire, takes the station off M1's tank. Its two ends go to IN and GND. The 1 kΩ potentiometer sits across it, and its wiper feeds Q1's base through a 10 nF capacitor.</p>
+            <ul>
+              <li>The potentiometer is the RF gain control: turned down it passes less signal, which a strong station needs.</li>
+              <li>The 10 nF blocks DC, so it leaves Q1's bias alone.</li>
+              <li>The potentiometer's two ends go to IN and GND.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="960">
+          <h4>Stage 2, far from stage 1</h4>
+          <div class="body">
+            <p>Stage 2 is a copy of stage 1, placed well away from it. A 10 nF capacitor carries the amplified signal from Q1's collector to Q2's base. Q2 has its own 2 kΩ and 100 kΩ. Its collector is TP2, the amplified station.</p>
+            <ul>
+              <li>At least ten rows between Q1's base and Q2's collector.</li>
+              <li>By hand, V<sub>C1</sub> ≈ 1.76 V and V<sub>C2</sub> ≈ 1.71 V.</li>
+              <li>Each stage alone could give about −85, but they load each other and the 100 kΩ feeds back, so the real gain is lower.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="1330">
+          <h4>The detector and OUT</h4>
+          <div class="body">
+            <p>Q2's collector feeds a 1N4148 with its band towards TP3, as in M1. The 15 kΩ and the 3.3 nF go side by side from TP3 to GND. LEVEL, the detector's DC, is taken at TP3 before the 1 µF; OUT, the sound, comes after it.</p>
+            <ul>
+              <li>RC = 15 kΩ × 3.3 nF ≈ 49.5 µs, the same as M1's detector.</li>
+              <li>The diode rests just conducting, held there by Q2's collector, so even a small signal moves it along the bend of its curve.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="">
+          <h4>Test points and checks before power</h4>
+          <div class="body">
+            <p>Mark TP2 (Q2's collector) and TP3 (the detector's output). Then, before any power, check every part's rows against the schematic.</p>
+            <ul>
+              <li>With the multimeter on continuity, V+ must not reach GND: no beep.</li>
+              <li>Mark V+ and check the cells' polarity before inserting them.</li>
+              <li>Power from the three AA cells, or from a supply at 4.5 V with its current limit near 20 mA.</li>
+              <li>Power on with no signal and look at TP2: it should sit at its DC level with only a few millivolts of noise at every potentiometer setting. A steady sine of a volt or more, at a few megahertz or above, means the board oscillates: move Q2's collector and the detector farther from Q1's base and IN, and shorten the leads around them.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="690">
+          <h4>Joining M1's tank</h4>
+          <div class="body">
+            <p>Wind the link: six turns of hook-up wire, side by side, over the end of M1's coil that goes to ground, in the same direction as the coil. Twist the two wires leaving the link together and connect them to IN and GND. M1's own detector is no longer needed on the tank: board 1′ has its own.</p>
+            <ul>
+              <li>Keep the board at least 15 cm from the coil and the tuning capacitor, with TP2 and the detector end farthest from them.</li>
+              <li>With the generator off, TP2 should again show only noise at every setting of the potentiometer. A sine that the tuning capacitor moves means the whole radio oscillates, through a fraction of a picofarad between the board and the tank's top: move the board away or turn the potentiometer down.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="800">
+          <h4>Measuring: the test divider and the common ground</h4>
+          <div class="body">
+            <p>To measure the gain, take the link off IN and drive IN from the generator through a test divider: 10 kΩ from the generator to IN and 10 Ω from IN to GND. The ratio is about 1 : 1000, so 0.1 V from the generator gives about 0.1 mV, or 100 µV, at IN.</p>
+            <ul>
+              <li>IN is far too small to read on a scope. Read the generator's side and divide by about 1000.</li>
+              <li>Join all the grounds: the generator, the scope probe's ground clip, the board's GND and the cells' negative.</li>
+              <li>Read TP2 with the probe and the channel both on ×10, with the potentiometer fully up.</li>
+              <li>We got both of the first two points wrong on our first attempts: see The journey.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </details>
+
+    <h3>Joined to M1's tank</h3>
+    <div class="gallery">
+      <figure>
+        <img src="images/m2-setup-top.jpg" width="1400" height="1050" loading="lazy"
+             alt="Board 1 prime, M1's coil, the tuning capacitor and the three AA cells, seen from above">
+        <figcaption>Board 1′, M1's tank, the tuning capacitor and the cells, from above.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/m2-setup-side.jpg" width="1400" height="1050" loading="lazy"
+             alt="The same setup seen from the side: M1's coil in front, the tuning capacitor and board 1 prime behind it">
+        <figcaption>The same setup from the side.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Parts for board 1′</h3>
+    <div class="table-wrap">
+      <table class="parts">
+        <thead><tr><th>Part</th><th>Value</th><th>Where it goes</th></tr></thead>
+        <tbody>
+          <tr><td>Transistors</td><td>2N3904 × 2</td><td>Q1 and Q2</td></tr>
+          <tr><td>Collector resistors</td><td>2 kΩ × 2</td><td>supply rail to each collector</td></tr>
+          <tr><td>Bias resistors</td><td>100 kΩ × 2</td><td>each collector to its own base</td></tr>
+          <tr><td>Supply resistor</td><td>220 Ω</td><td>after the 1N5819, into the rail</td></tr>
+          <tr><td>Supply capacitors</td><td>10 µF, 100 nF</td><td>supply rail to GND</td></tr>
+          <tr><td>Coupling capacitors</td><td>10 nF × 2</td><td>pot wiper to Q1's base; Q1's collector to Q2's base</td></tr>
+          <tr><td>RF gain control</td><td>1 kΩ potentiometer</td><td>across the link, IN to GND</td></tr>
+          <tr><td>Detector</td><td>1N4148, 15 kΩ, 3.3 nF</td><td>TP2 to TP3, and TP3 to GND</td></tr>
+          <tr><td>Output capacitor</td><td>1 µF</td><td>TP3 to OUT</td></tr>
+          <tr><td>Reverse-supply protection</td><td>1N5819 Schottky</td><td>between V+ and the 220 Ω</td></tr>
+          <tr><td>Link</td><td>1.5 m hook-up wire</td><td>six turns over M1's coil, grounded end</td></tr>
+          <tr><td>Supply</td><td>three AA cells and holder</td><td>4.5 V</td></tr>
+          <tr><td>For measuring only</td><td>10 kΩ, 10 Ω</td><td>the test divider</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">You also need M1's tank (the 75-turn coil and the tuning capacitor) and, for the last test, M1's 5-turn test loop.</p>
+  </section>
+
+  <!-- ============ M2 · 3. JOURNEY ============ -->
+  <section id="m2-journey" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M2 · Page 3</p>
+    <h2>The journey</h2>
+    <p class="lead">Building board 1′ went smoothly. Measuring it did not. This is how it really went, mistakes included.</p>
+
+    <ol class="timeline">
+      <li>
+        <div class="stamp">Chapter 1</div>
+        <h3>Building it from the diagram</h3>
+        <p>
+          We built the circuit on the breadboard to match the lab's diagram, stage by stage, and kept every part
+          exactly as listed: no value or part was changed.
+        </p>
+        <div class="gallery portrait">
+          <figure>
+            <img src="images/m2-board-top.jpg" width="1050" height="1400" loading="lazy"
+                 alt="Board 1 prime on the breadboard seen from above, with the three AA cells behind it">
+            <figcaption>Our board 1′ from above.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/m2-board-back-45.jpg" width="1050" height="1400" loading="lazy"
+                 alt="Board 1 prime seen from the back at an angle, with the three AA cells behind it">
+            <figcaption>From the back, at an angle.</figcaption>
+          </figure>
+        </div>
+      </li>
+
+      <li>
+        <div class="stamp">Chapter 2</div>
+        <h3>DC first, with only cells and a multimeter</h3>
+        <p>
+          On the first day we had no oscilloscope, only the three AA cells and a multimeter. DC readings need
+          nothing else, so we started there: the current the board draws, the rail after the 220 Ω, the two collector
+          voltages and the detector's DC at rest.
+        </p>
+      </li>
+
+      <li>
+        <div class="stamp">Chapter 3</div>
+        <h3>An oscilloscope, and a divider we misjudged</h3>
+        <p>
+          Later the same day we got access to an oscilloscope and tried the AC readings. The lab sheet drives IN
+          through a test divider, but we were not sure how it should be connected, so we worked it out ourselves:
+          a 10 kΩ from the generator to IN and a 10 Ω from IN to ground.
+        </p>
+        <p>
+          We believed that this turned 100 mV into 0.01 mV. It does not: the ratio is about 1 : 1000, so 0.1 V gives
+          about <strong>0.1 mV (100 µV)</strong>, ten times more than we thought. We also tried to read the voltage at
+          IN with the scope, and it did not match what we expected. We now understand why: 100 µV is far below
+          anything a scope can show. IN is meant to be <strong>calculated</strong> from the generator's voltage, not
+          measured. The lab was closing and we were short on time, so we carried on anyway. Those readings cannot be
+          trusted.
+        </p>
+      </li>
+
+      <li>
+        <div class="stamp">Chapter 4</div>
+        <h3>The ground we forgot</h3>
+        <p>
+          The next day we repeated the measurements, but this time we forgot to connect the grounds together: the
+          generator, the scope and the board must all share one. Without that, the readings mean nothing, so the
+          second set is wrong too. Two attempts, two sets of AC readings we cannot use.
+        </p>
+        <p>
+          We also did not try the optional listening step: it needs earphones, a powered speaker or a laptop's
+          sound card, and we had none with us.
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ M2 · 4. RESULTS ============ -->
+  <section id="m2-results" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M2 · Page 4</p>
+    <h2>What the numbers say</h2>
+    <p class="lead">Predictions by hand and in Qucs-S, and what we measured on the board.</p>
+
+    <h3>The Qucs-S circuit</h3>
+    <figure class="gallery one">
+      <img src="images/m2-qucs.jpg" width="1352" height="825" loading="lazy"
+           alt="Qucs-S schematic of board 1 prime: a 4.35 V supply, the 220 ohm resistor and two decoupling capacitors, two common-emitter stages, the 1N4148 detector, and the 10 kilohm and 10 ohm test divider on IN">
+      <figcaption>The circuit we simulated. A 4.35 V supply stands for the cells and the 1N5819; IN is driven through the 10 kΩ / 10 Ω test divider; 15 pF at TP2 stands for the scope's probe. DC operating point and an AC sweep from 300 kHz to 3 MHz.</figcaption>
+    </figure>
+
+    <h3>Table 4 · The operating point</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Supply current (mA)</th><th>Rail (V)</th><th>V<sub>C1</sub> (V)</th><th>V<sub>C2</sub>, TP2 (V)</th><th>TP3 at rest (V)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hand</th><td>2.17</td><td>3.9</td><td>1.76</td><td>1.71</td><td>1.01</td></tr>
+          <tr><th scope="row">Qucs-S</th><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Measured</th><td>2.13</td><td>3.67</td><td>1.27</td><td>1.21</td><td>0.85</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <h3>Table 5 · Gain from IN to TP2</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>531 kHz</th><th>1 MHz</th><th>1.6 MHz</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hand</th><td colspan="3">at most (−85)² ≈ 7,200; the real gain is lower</td></tr>
+          <tr><th scope="row">Qucs-S</th><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Measured</th><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Table 6 · The detector at 1 MHz</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Generator (V)</th><th>IN (µV), calculated</th><th>TP2 amplitude (mV)</th><th>TP3 rise (mV)</th></tr></thead>
+        <tbody>
+          <tr><td>0.05</td><td>≈ 50</td><td></td><td></td></tr>
+          <tr><td>0.1</td><td>≈ 100</td><td></td><td></td></tr>
+          <tr><td>0.2</td><td>≈ 200</td><td></td><td></td></tr>
+          <tr><td>0.3</td><td>≈ 300</td><td></td><td></td></tr>
+          <tr><td>0.5</td><td>≈ 500</td><td></td><td></td></tr>
+          <tr><td>1</td><td>≈ 1000</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">IN is the generator's voltage divided by the divider's ratio of about 1000. It is calculated, not measured. M1's detector needed about a thousand times more signal than this.</p>
+
+    <h3>Table 7 · M1 and M2 on the test loop</h3>
+    <div class="table-wrap narrow">
+      <table>
+        <thead><tr><th>Tuned to (kHz)</th><th>Loop's distance for a 10 mV rise (cm)</th><th>Potentiometer setting</th></tr></thead>
+        <tbody><tr><td></td><td></td><td></td></tr></tbody>
+      </table>
+    </div>
+    <p class="small">With M1 alone the loop had to be a few centimetres from the coil. With board 1′ we expect it to work from much farther away.</p>
+  </section>
+
+  <!-- ============ M2 · 5. LESSONS AND NEXT ============ -->
+  <section id="m2-next" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M2 · Page 5</p>
+    <h2>Lessons and what comes next</h2>
+    <ul class="lessons">
+      <li><b>Some quantities are calculated, not measured.</b> A signal of 100 µV is invisible on a scope. Measure the large side of the divider and divide.</li>
+      <li><b>Join the grounds first.</b> Before any AC reading: generator, scope and board on one ground.</li>
+      <li><b>Know the size of the answer before you measure.</b> 0.1 mV in and a gain of a few hundred should give tens of millivolts at TP2. If the scope shows something wildly different, suspect the setup.</li>
+      <li><b>Gain at radio frequencies needs layout discipline.</b> Output far from input, short leads, no wire running back: a fraction of a picofarad can turn an amplifier into an oscillator.</li>
+    </ul>
     <p>
-      It is also when we will take the Milestone 1 readings that the lab schedule kept us from taking.
-      They will be added to the Results section of the Milestone 1 tab.
+      Milestone 3 brings the soldering, and the five-pin header that will carry IN, OUT,
+      LEVEL, V+ and GND.
     </p>
   </section>
+
 </div>
 
 </main>
@@ -368,5 +751,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="builder.js"></script>
 </body>
 </html>

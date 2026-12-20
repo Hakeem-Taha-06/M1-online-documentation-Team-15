@@ -989,11 +989,68 @@
     <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
     <p class="folio">M3 · Page 3</p>
     <h2>The journey</h2>
-    <div class="placeholder"><b>Placeholder</b> · The story of M3, in order, mistakes included. Chapters to be written by the team.</div>
+    <p class="lead">M3 was blocked for a while by a fault we could not find, and then it turned out there was no fault in the circuit at all.</p>
+
     <ol class="timeline">
-      <li><div class="stamp">Chapter 1</div><h3>[Title to come]</h3><div class="placeholder"><b>Placeholder</b> · What happened.</div></li>
-      <li><div class="stamp">Chapter 2</div><h3>[Title to come]</h3><div class="placeholder"><b>Placeholder</b> · What happened.</div></li>
-      <li><div class="stamp">Chapter 3</div><h3>[Title to come]</h3><div class="placeholder"><b>Placeholder</b> · What happened.</div></li>
+      <li>
+        <div class="stamp">Chapter 1</div>
+        <h3>An audio stage that worked, behind a radio that did not</h3>
+        <p>
+          While M2 was still on its breadboard, we had already built M3's audio circuit on a breadboard too, to test
+          M2 through it. It produced only noise. Nothing from M2 seemed to be reaching it.
+        </p>
+        <p>
+          We knew the audio circuit itself was fine: we had tested it with an audio cable and hook-up wires from a
+          phone playing media, and it played the sound. So the fault had to be on the M2 side, and until we found it
+          M3 was completely locked for us. We could not tell what was wrong with M2.
+        </p>
+      </li>
+
+      <li>
+        <div class="stamp">Chapter 2</div>
+        <h3>Buy everything again, or solder it anyway</h3>
+        <p>
+          We considered buying all the components again and soldering them straight onto the dot board. That meant
+          finding and buying every part a second time, a lot of work. Ziyad, who had the board and the soldering
+          equipment at home, decided to try soldering everything anyway.
+        </p>
+      </li>
+
+      <li>
+        <div class="stamp">Chapter 3</div>
+        <h3>The surprise</h3>
+        <p>This is the soldered radio producing sound for the first time, at Ziyad's house.</p>
+        <div class="media-slot"><b>Video</b> · The radio first producing sound at Ziyad's house.</div>
+        <p>
+          It was a pleasant surprise. The circuit had been working all along: the problem we could not find on the
+          breadboard was the breadboard itself. We were among the first teams to get a radio station through clearly.
+        </p>
+      </li>
+
+      <li>
+        <div class="stamp">Chapter 4</div>
+        <h3>Two stations</h3>
+        <p>
+          We could hear two stations clearly: <span lang="ar" dir="rtl">إذاعة القرآن الكريم</span> (Holy Quran Radio)
+          and <span lang="ar" dir="rtl">صوت العرب</span> (Voice of the Arabs). The second had a weaker signal; the
+          first was much stronger, with clear sound. The variable capacitor was set to the two red marks that show in
+          the video. We did not measure exact values, so in the table below they are mark 1 and mark 2.
+        </p>
+      </li>
+
+      <li>
+        <div class="stamp">Chapter 5</div>
+        <h3>The same radio, a weaker signal</h3>
+        <p>
+          In the same week, before the M3 discussion, the radio seemed to have stopped working completely when we
+          tried it on campus. The signal on campus was much weaker than at Ziyad's house in
+          <span lang="ar" dir="rtl">منيا القمح</span>: the same day, back home, he got a signal straight away.
+        </p>
+        <p>
+          In the end we found a spot on campus, on the outside stairs next to the floor 1 lab, that gives a very faint
+          <span lang="ar" dir="rtl">صوت العرب</span> signal. It became the spot where we always try the radio.
+        </p>
+      </li>
     </ol>
   </section>
 
@@ -1005,7 +1062,7 @@
     <p class="lead">The radio playing a station, and what we measured on the way.</p>
 
     <h3>The radio working</h3>
-    <div class="media-slot"><b>Video or photo</b> · Video of the radio playing a station through its speaker.</div>
+    <div class="media-slot"><b>Video</b> · The radio playing a station through its speaker.</div>
 
     <h3>Table 4 · Board 1′ soldered, beside M2 on the breadboard</h3>
     <div class="table-wrap">
@@ -1033,13 +1090,17 @@
     <h3>TP2 with the radio on and the generator off</h3>
     <div class="media-slot"><b>Video or photo</b> · Scope photo of TP2 showing only noise at every setting of the RF gain control.</div>
 
-    <h3>Table 6 · Stations heard by a window</h3>
+    <h3>Table 6 · Stations heard</h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Tuning capacitor’s setting</th><th>What we heard</th><th>Volume control’s setting</th></tr></thead>
-        <tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody>
+        <thead><tr><th>Tuning capacitor's setting</th><th>What we heard</th><th>Volume control's setting</th></tr></thead>
+        <tbody>
+          <tr><td>Mark 1</td><td>Holy Quran Radio (<span lang="ar" dir="rtl">إذاعة القرآن الكريم</span>): strong signal, clear sound</td><td></td></tr>
+          <tr><td>Mark 2</td><td>Voice of the Arabs (<span lang="ar" dir="rtl">صوت العرب</span>): weaker signal</td><td></td></tr>
+        </tbody>
       </table>
     </div>
+    <p class="small">The marks are the two red marks on the variable capacitor, as in the video.</p>
   </section>
 
   <!-- ============ M3 · 5. LESSONS AND NEXT ============ -->
@@ -1047,7 +1108,11 @@
     <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
     <p class="folio">M3 · Page 5</p>
     <h2>Lessons and what comes next</h2>
-    <div class="placeholder"><b>Placeholder</b> · Lessons from M3, written by the team.</div>
+    <ul class="lessons">
+      <li><b>A breadboard can be the fault.</b> The circuit worked all along. What failed was the breadboard it sat on, and we only found out by soldering it.</li>
+      <li><b>Test each stage separately.</b> Knowing the audio circuit played sound from a phone told us the fault was upstream, even though we could not yet find it.</li>
+      <li><b>Where you tune matters.</b> The same radio gave clear stations at Ziyad's house and almost nothing on campus.</li>
+    </ul>
     <p>
       Milestone 4 adds a signal meter: four LEDs that climb as you tune into a station, driven by LEVEL, the
       detector’s DC.

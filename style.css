@@ -585,7 +585,10 @@ tbody th[scope="row"] { text-align: left; }
 .js .all-steps ol { margin-top: .8rem; }
 
 @media (max-width: 640px) {
+  .tabs { gap: .35rem; padding: .6rem .5rem; }
+  .tabs a { padding: .45rem .8rem; }
   .tabs .sub { display: none; }
+  .tabs .lg { display: none; }
   .builder-stage svg { aspect-ratio: 1.15; }
   .builder-caption { min-height: 0; padding: .8rem .9rem 0; }
   .builder-controls { padding: .6rem .9rem 1rem; }
@@ -597,3 +600,23 @@ tbody th[scope="row"] { text-align: left; }
 .gallery.one { grid-template-columns: 1fr; margin: .8rem 0 1.2rem; }
 .gallery.one img { aspect-ratio: auto; object-fit: contain; background: #fff; }
 td:empty { height: 2.1rem; }
+
+/* ===== Scaffolding placeholders (M3, M4) ===== */
+.placeholder, .media-slot {
+  margin: .8rem 0 1.2rem;
+  padding: .9rem 1.1rem;
+  border: 2px dashed var(--red);
+  border-radius: 6px;
+  background: rgba(166, 58, 36, .06);
+  color: var(--red);
+  font: 400 .9rem/1.5 "Courier Prime", monospace;
+}
+.media-slot { padding: 2.6rem 1.1rem; text-align: center; border-color: var(--brass); color: var(--walnut); background: rgba(184, 137, 58, .1); }
+.timeline .placeholder { margin: .4rem 0; }
+.blank { display: inline-block; min-width: 14rem; border-bottom: 2px solid var(--ink); }
+
+/* ===== Chip pinouts ===== */
+.pinouts { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; margin: 1.4rem 0; }
+.pinouts > div { flex: 0 1 320px; min-width: 0; }
+.pinouts svg { width: 100%; height: auto; }
+.pinouts figcaption { flex-basis: 100%; text-align: center; font-size: .85rem; font-style: italic; }

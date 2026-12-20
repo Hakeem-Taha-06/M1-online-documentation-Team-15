@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261120">
+  <link rel="stylesheet" href="style.css?v=20261219">
   <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -24,8 +24,10 @@
 
 <!-- ============ MILESTONE TABS ============ -->
 <nav class="tabs" id="tabs" aria-label="Milestones">
-  <a href="#milestone-1" data-tab="milestone-1">Milestone 1<span class="sub"> · Tuner and detector</span></a>
-  <a href="#milestone-2" data-tab="milestone-2">Milestone 2<span class="sub"> · Amplifier</span></a>
+  <a href="#milestone-1" data-tab="milestone-1">M<span class="lg">ilestone </span>1<span class="sub"> · Tuner and detector</span></a>
+  <a href="#milestone-2" data-tab="milestone-2">M<span class="lg">ilestone </span>2<span class="sub"> · Amplifier</span></a>
+  <a href="#milestone-3" data-tab="milestone-3">M<span class="lg">ilestone </span>3<span class="sub"> · Speaker</span></a>
+  <a href="#milestone-4" data-tab="milestone-4">M<span class="lg">ilestone </span>4<span class="sub"> · Signal meter</span></a>
 </nav>
 
 <main>
@@ -416,28 +418,28 @@
     <h2>Build it yourself</h2>
     <p class="lead">Press play, or step through. Each part appears in build order, with what it does and what to check.</p>
 
-    <div class="builder" id="builder" aria-label="Step-by-step build animation of board 1 prime">
+    <div class="builder" id="m2Builder" aria-label="Step-by-step build animation of board 1 prime">
       <div class="builder-stage">
-        <svg id="buildSvg" viewBox="0 0 1560 520" role="img" aria-label="Layout map of board 1 prime, built up step by step"></svg>
+        <svg id="m2Svg" viewBox="0 0 1560 520" role="img" aria-label="Layout map of board 1 prime, built up step by step"></svg>
       </div>
       <div class="builder-caption" aria-live="polite">
-        <p class="builder-count" id="bCount"></p>
-        <h4 id="bTitle"></h4>
-        <div class="body" id="bBody"></div>
+        <p class="builder-count" id="m2Count"></p>
+        <h4 id="m2Title"></h4>
+        <div class="body" id="m2Body"></div>
       </div>
       <div class="builder-controls">
-        <button type="button" id="bPrev">◀ Back</button>
-        <button type="button" id="bPlay">▶ Play</button>
-        <button type="button" id="bNext">Next ▶</button>
-        <button type="button" id="bReset">Restart</button>
-        <div class="builder-dots" id="bDots"></div>
+        <button type="button" id="m2Prev">◀ Back</button>
+        <button type="button" id="m2Play">▶ Play</button>
+        <button type="button" id="m2Next">Next ▶</button>
+        <button type="button" id="m2Reset">Restart</button>
+        <div class="builder-dots" id="m2Dots"></div>
       </div>
     </div>
     <p class="small">The drawing is a layout map: the schematic placed in the order you build it, signal in at the left and out at the right, between the supply rail (top) and the GND rail (bottom). Where each lead goes in the breadboard's rows is up to you, as long as it follows the layout rules in steps 1, 3 and 4.</p>
 
     <details class="all-steps">
       <summary>Read all the steps as plain text</summary>
-      <ol id="buildSteps">
+      <ol id="m2Steps">
         <li>
           <h4>The empty board</h4>
           <div class="body">
@@ -735,6 +737,635 @@
 
 </div>
 
+<!-- ################################################################ -->
+<!-- ###################   MILESTONE 3   ############################ -->
+
+<div class="panel" id="milestone-3" data-panel>
+
+  <nav class="presets presets-top" aria-label="Milestone 3 sections">
+    <a href="#m3-goal">1 · The goal</a>
+    <a href="#m3-build">2 · Build it</a>
+    <a href="#m3-journey">3 · The journey</a>
+    <a href="#m3-results">4 · Results</a>
+    <a href="#m3-next">5 · Lessons and next</a>
+  </nav>
+
+  <!-- ============ M3 · 1. GOAL ============ -->
+  <section id="m3-goal" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M3 · Page 1</p>
+    <h2>What Milestone 3 is</h2>
+    <p>
+      After M2, board 1′ delivers the station’s sound at its output, OUT: at most a few hundred millivolts, from a
+      resistance of kilohms. That cannot drive a speaker, which wants current through a few ohms. Milestone 3 (M3) adds
+      the radio’s last stage, an <strong>audio power amplifier</strong> built round the LM386, and solders both boards.
+      The radio speaks for the first time, on its own cells.
+    </p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 1000 190" role="img" aria-labelledby="m3blk-t m3blk-d">
+        <title id="m3blk-t">M3 in the radio</title>
+        <desc id="m3blk-d">Waves from the air enter the tuned circuit, then the RF gain, then the detector, then the audio amplifier and the speaker. The first three blocks are M1 and M2, the last two are M3.</desc>
+        <defs>
+          <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#3b2415"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="#3b2415" stroke-width="2.5">
+          <rect x="10"  y="55" width="140" height="70" rx="6"/>
+          <rect x="190" y="55" width="140" height="70" rx="6"/>
+          <rect x="370" y="55" width="140" height="70" rx="6"/>
+          <rect x="550" y="55" width="140" height="70" rx="6" stroke-dasharray="7 5"/>
+          <rect x="730" y="55" width="130" height="70" rx="6" stroke-dasharray="7 5"/>
+          <rect x="880" y="55" width="110" height="70" rx="6" stroke-dasharray="7 5"/>
+          <line x1="150" y1="90" x2="190" y2="90" marker-end="url(#arr3)"/>
+          <line x1="330" y1="90" x2="370" y2="90" marker-end="url(#arr3)"/>
+          <line x1="510" y1="90" x2="550" y2="90" marker-end="url(#arr3)"/>
+          <line x1="690" y1="90" x2="730" y2="90" marker-end="url(#arr3)"/>
+          <line x1="860" y1="90" x2="880" y2="90" marker-end="url(#arr3)"/>
+        </g>
+        <g font-family="Courier Prime, monospace" font-size="14" fill="#3b2415" text-anchor="middle">
+          <text x="80" y="87">tuned</text><text x="80" y="107">circuit</text>
+          <text x="260" y="87">RF gain</text><text x="260" y="107">two stages</text>
+          <text x="440" y="87">detector</text><text x="440" y="107">1N4148</text>
+          <text x="620" y="87">volume</text><text x="620" y="107">control</text>
+          <text x="795" y="87">LM386</text><text x="795" y="107">gain 200</text>
+          <text x="935" y="97">speaker</text>
+          <text x="80" y="42" font-weight="700">M1</text><text x="260" y="42" font-weight="700">M2</text><text x="440" y="42" font-weight="700">M2</text>
+          <text x="620" y="42" font-weight="700">M3</text><text x="795" y="42" font-weight="700">M3</text><text x="935" y="42" font-weight="700">M3</text>
+          <text x="440" y="150" font-style="italic">millivolts, kilohms</text>
+          <text x="880" y="150" font-style="italic">volts, 8 Ω</text>
+        </g>
+      </svg>
+      <figcaption>Fig. 3 · M3 in the radio: the audio amplifier and the speaker close the chain. With M3 the radio has every block of a tuned radio-frequency receiver.</figcaption>
+    </figure>
+
+    <div class="two-col">
+      <div>
+        <h3>What the LM386 gives</h3>
+        <p>The chip is made to drive a speaker from a supply of a few volts. With a 10 µF capacitor across its pins 1 and 8 its gain is 200, which is 46 dB. Its input resistance is 50 kΩ, and the 10 kΩ in front of it takes its share of the signal:</p>
+        <p class="formula">50 kΩ / (10 kΩ + 50 kΩ) × 200 ≈ <b>167</b> · 20 log<sub>10</sub> 167 ≈ <b>44.4 dB</b></p>
+        <p>From the test divider’s 1 mV at OUT, a 1 V generator should then give about 0.167 V at the speaker.</p>
+      </div>
+      <div>
+        <h3>Why the extra parts</h3>
+        <p>The 10 kΩ and 2.2 nF at the input, and the RF choke with its 47 Ω and 47 nF at the output, keep the station’s radio-frequency signal out of the chip and off the speaker’s leads, which run near the antenna. The 0.1 µF on pin 3 is added on the advice of the chip’s data sheet.</p>
+        <p>The volume control, the 220 µF and the speaker are the ones from Part A of the lab.</p>
+      </div>
+    </div>
+    <div class="placeholder"><b>Placeholder</b> · Any part we changed from the lab sheet: which part, to what, and why. Delete this box if none.</div>
+  </section>
+
+  <!-- ============ M3 · 2. BUILD IT ============ -->
+  <section id="m3-build" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M3 · Page 2</p>
+    <h2>Build it yourself</h2>
+    <p class="lead">Press play, or step through. The left of the drawing is board 1′ on its dot board, seen from the parts' side; the right is the audio board’s schematic.</p>
+
+    <div class="builder" id="m3Builder" aria-label="Step-by-step build animation of board 1 prime and the audio board">
+      <div class="builder-stage">
+        <svg id="m3Svg" viewBox="0 0 1560 520" role="img" aria-label="Layout map of board 1 prime and the audio board, built up step by step"></svg>
+      </div>
+      <div class="builder-caption" aria-live="polite">
+        <p class="builder-count" id="m3Count"></p>
+        <h4 id="m3Title"></h4>
+        <div class="body" id="m3Body"></div>
+      </div>
+      <div class="builder-controls">
+        <button type="button" id="m3Prev">◀ Back</button>
+        <button type="button" id="m3Play">▶ Play</button>
+        <button type="button" id="m3Next">Next ▶</button>
+        <button type="button" id="m3Reset">Restart</button>
+        <div class="builder-dots" id="m3Dots"></div>
+      </div>
+    </div>
+    <p class="small">Board 1′’s drawing is a suggested plan, not a drawing to copy hole for hole. The audio board’s drawing is its schematic, placed in the order you build it.</p>
+
+    <details class="all-steps">
+      <summary>Read all the steps as plain text</summary>
+      <ol id="m3Steps">
+        <li data-cx="">
+          <h4>The two boards, and what each one does</h4>
+          <div class="body">
+            <p>M3 has two dot boards. <strong>Board 1′</strong> is M2’s circuit moved from the breadboard to solder, unchanged. The <strong>audio board</strong> is new: an LM386 amplifier chip that takes the detector’s weak sound and drives the speaker.</p>
+            <ul>
+              <li>Each board ends in the same five-pin header: IN, OUT, LEVEL, V+ and GND.</li>
+              <li>Each board runs on its own cells: board 1′ on three AA cells (4.5 V), the audio board on four (6 V).</li>
+              <li>Two jumper wires will join them in the end: OUT to OUT and GND to GND.</li>
+            </ul>
+            <p>Solder by an open window, since flux smoke irritates the lungs. Keep the iron in its stand whenever it leaves your hand, hold the work with pliers or tape rather than fingers, clip leads pointing down at the bench, and wash your hands afterwards.</p>
+          </div>
+        </li>
+        <li data-cx="470">
+          <h4>Plan board 1′ on paper first</h4>
+          <div class="body">
+            <p>Put the header at one short edge, then the RF gain control, Q1, Q2 and the detector in a line along the board, as they were on the breadboard. The supply runs along one long edge and GND along the other.</p>
+            <ul>
+              <li>At least ten holes between Q1’s base and Q2’s collector, as on the breadboard.</li>
+              <li>OUT and LEVEL carry only sound and DC once the detector has done its work, so they run back to the header along an edge, away from Q2’s collector.</li>
+              <li>The plan is a suggestion, not a drawing to copy hole for hole.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="470">
+          <h4>Solder board 1′, one part at a time</h4>
+          <div class="body">
+            <p>Move the parts across from the breadboard one at a time, with the values used in M2: the supply entry (1N5819, 220 Ω, 10 µF, 100 nF), the RF gain control, Q1, Q2, the detector and its 1 µF.</p>
+            <ul>
+              <li>After each few joints, look at them against the light: a good joint is a smooth, shiny cone that wets both the pad and the lead.</li>
+              <li>A dull ball sitting on the pad is a cold joint, and a blob joining two pads is a bridge.</li>
+              <li>The two blue wires are OUT and LEVEL, running back to the header along the edge.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="470">
+          <h4>The header, the cells and M1’s link</h4>
+          <div class="body">
+            <p>Solder the five-pin header at the board’s short edge. Then solder the cell holder’s leads to V+ and GND, and M1’s link, its twisted ends, to IN and GND beside the header.</p>
+            <ul>
+              <li>Board 1′ runs on its three AA cells, at V+ and GND.</li>
+              <li>Twist the link’s two wires together so they pick up the same interference.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="1230">
+          <h4>Audio board: the socket and the supply</h4>
+          <div class="body">
+            <p>On the smaller dot board, solder the 8-pin socket first, <strong>not the chip</strong>. Then the supply: the four-cell holder’s red lead to pin 6 and its black lead to GND, which is pin 4, and a 0.1 µF from pin 6 to GND at the pin.</p>
+            <ul>
+              <li>Seen from above, the LM386 has its notch and a dot at pin 1. Pins 1 to 4 run down the left side and 8 to 5 up the right: gain, − input, + input, GND, then output, supply, bypass, gain.</li>
+              <li>Four AA cells give 6 V.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="1230">
+          <h4>Audio board: the header, the volume control and the input</h4>
+          <div class="body">
+            <p>Solder the header. The sound comes in on its OUT pin and goes to the top of the 10 kΩ volume control; the other end of the control goes to GND. The wiper feeds the LM386’s − input (pin 2) through a 10 kΩ, with a 2.2 nF from pin 2 to GND.</p>
+            <ul>
+              <li>The 10 kΩ and 2.2 nF at the input keep the station’s RF out of the chip.</li>
+              <li>The + input (pin 3) goes to GND through a 0.1 µF, added on the advice of the chip’s data sheet.</li>
+              <li>The header’s IN, LEVEL and V+ stay unconnected in M3.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="1230">
+          <h4>Audio board: the gain of 200</h4>
+          <div class="body">
+            <p>A 10 µF capacitor across pins 1 and 8 sets the gain to 200. A second 10 µF from pin 7 to GND bypasses the chip’s internal bias.</p>
+            <ul>
+              <li>The 10 µF across pins 1 and 8 has its stripe, the negative lead, on pin 8.</li>
+              <li>Pin 7’s 10 µF has its stripe on GND.</li>
+              <li>A gain of 200 is 46 dB.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="1230">
+          <h4>Audio board: the output and the speaker</h4>
+          <div class="body">
+            <p>Pin 5 is the output. The 100 µH RF choke sits across a 47 Ω, and a 47 nF goes from after them to GND. The 220 µF carries the sound to the 8 Ω speaker and blocks the output’s DC.</p>
+            <ul>
+              <li>The choke, the 47 Ω and the 47 nF keep the station’s RF out of the chip and off the speaker’s leads, which run near the antenna.</li>
+              <li>The 220 µF has its stripe, the negative lead, towards the speaker.</li>
+              <li>The volume control, the 220 µF and the speaker are the ones from Part A of the lab.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="">
+          <h4>Checks before any power, then the chip goes in</h4>
+          <div class="body">
+            <p>With the multimeter on continuity, check both boards: V+ must not reach GND on board 1′, nor pin 6 reach pin 4 on the audio board. Check each cell holder’s polarity before the cells go in.</p>
+            <ul>
+              <li>Then press the LM386 into its socket, its notch and dot at the socket’s pin 1.</li>
+              <li>If a board beeps between its supply and GND, look for a bridge or a stray lead.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="1050">
+          <h4>Test the audio board on its own</h4>
+          <div class="body">
+            <p>Feed the header’s OUT pin from the generator through the test divider: 10 kΩ from the generator to OUT and 10 Ω from OUT to GND, with the volume control fully up. About 1 mV reaches the board for each volt from the generator.</p>
+            <ul>
+              <li>Set a sine of 1 kHz and 1 V, and read the speaker’s amplitude on the scope.</li>
+              <li>By hand the LM386’s gain is 200 from pin 2, but its 50 kΩ input resistance takes its share of the signal through the 10 kΩ before it: 50/(10 + 50) × 200 ≈ 167, or 44.4 dB.</li>
+              <li>Join all the grounds: generator, scope and board.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="">
+          <h4>Join the boards and listen</h4>
+          <div class="body">
+            <p>Join the boards with the two jumper wires, OUT to OUT and GND to GND. Keep board 1′ at least 15 cm from M1’s tank, with its detector end farthest away.</p>
+            <ul>
+              <li>With the generator off, turn the RF gain control slowly from one end to the other: TP2 should show only noise at every setting. A sine of a volt or so that the tuning capacitor moves means the radio oscillates: move the board away, or turn the control down.</li>
+              <li>On the bench, drive LAB2’s test loop from the generator at 0.1 V and tune for LEVEL’s largest rise. The bench’s station is a bare carrier with nothing on it, so the speaker should give a faint hiss and nothing more. A whistle that changes as you tune means the radio oscillates: move the speaker and its leads away from the tank, or turn the RF gain control down.</li>
+              <li>By a window, with the coil upright, tune slowly across the band with the volume and the RF gain control up.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </details>
+
+<figure class="pinouts"><div><svg viewBox="0 0 300 154" role="img" aria-label="LM386, seen from above"><rect x="108.0" y="26" width="84" height="112" rx="4" fill="#efe1b4" stroke="#3b2415" stroke-width="2.5"/><path d="M140.0 26 a10 10 0 0 0 20 0" fill="none" stroke="#3b2415" stroke-width="2.5"/><circle cx="120.0" cy="44" r="3.5" fill="#3b2415"/><line x1="96.0" y1="44" x2="108.0" y2="44" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="44" x2="204.0" y2="44" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="48" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">1</tspan> gain</text><text x="210.0" y="48" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">8</tspan> gain</text><line x1="96.0" y1="70" x2="108.0" y2="70" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="70" x2="204.0" y2="70" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="74" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">2</tspan> − input</text><text x="210.0" y="74" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">7</tspan> bypass</text><line x1="96.0" y1="96" x2="108.0" y2="96" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="96" x2="204.0" y2="96" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="100" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">3</tspan> + input</text><text x="210.0" y="100" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">6</tspan> supply</text><line x1="96.0" y1="122" x2="108.0" y2="122" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="122" x2="204.0" y2="122" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="126" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">4</tspan> GND</text><text x="210.0" y="126" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">5</tspan> output</text><text x="150.0" y="16" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13" font-weight="700" fill="#3b2415">LM386</text></svg></div><figcaption>The LM386 from above: its notch and dot at pin 1. Pins 1 and 8 take the 10 µF that sets the gain to 200; pin 7 takes a 10 µF to GND; pin 6 is the supply and pin 4 is GND.</figcaption></figure>
+
+    <h3>Soldered boards</h3>
+    <div class="media-slot"><b>Video or photo</b> · Photos of the two soldered boards, from the parts side and from underneath, with their headers.</div>
+
+    <h3>Parts for M3</h3>
+    <div class="table-wrap">
+      <table class="parts">
+        <thead><tr><th>Part</th><th>Value</th><th>Where it goes</th></tr></thead>
+        <tbody>
+<tr><td>Board 1′</td><td>as in M2, with the values you used</td><td>moved from the breadboard to a dot board of about 9 cm × 15 cm</td></tr><tr><td>Header</td><td>male pin header, 2.54 mm pitch, two five-pin pieces</td><td>one on each board</td></tr><tr><td>Audio amplifier</td><td>LM386N (-1, -3 or -4) and an 8-pin socket</td><td>solder the socket, not the chip</td></tr><tr><td>RF choke</td><td>100 µH, 1 W</td><td>across the 47 Ω at the output</td></tr><tr><td>Volume control</td><td>10 kΩ linear potentiometer</td><td>from Part A of the lab</td></tr><tr><td>Output capacitor</td><td>220 µF, 25 V</td><td>pin 5’s output to the speaker</td></tr><tr><td>Speaker</td><td>8 Ω, 0.5 W or more, about 40 mm</td><td>from Part A of the lab</td></tr><tr><td>Capacitors</td><td>10 µF × 2, 0.1 µF × 2, 47 nF, 2.2 nF</td><td>pins 1 and 8; pin 7; pin 6 and pin 3; output; input</td></tr><tr><td>Resistors</td><td>10 kΩ, 47 Ω</td><td>the input series resistor; the output</td></tr><tr><td>Cells</td><td>four AA cells and a holder, with a switch if you can</td><td>6 V, red lead to pin 6 and black to GND</td></tr><tr><td>Dot boards</td><td>one for board 1′, one for the audio board</td><td>about 9 cm × 15 cm and 5 cm × 7 cm</td></tr><tr><td>Wires</td><td>jumper wires, female at both ends × 2; 1 m of insulated hook-up wire</td><td>OUT to OUT and GND to GND; the links on the dot boards</td></tr><tr><td>Tools</td><td>soldering iron and stand, solder, damp sponge, side cutters, multimeter</td><td>for measuring only: function generator, oscilloscope with a ×10 probe, LAB2’s test loop, M2’s test divider (10 kΩ and 10 Ω)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">You also need M1’s tank (the 75-turn coil and the tuning capacitor).</p>
+  </section>
+
+  <!-- ============ M3 · 3. JOURNEY ============ -->
+  <section id="m3-journey" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M3 · Page 3</p>
+    <h2>The journey</h2>
+    <div class="placeholder"><b>Placeholder</b> · The story of M3, in order, mistakes included. Chapters to be written by the team.</div>
+    <ol class="timeline">
+      <li><div class="stamp">Chapter 1</div><h3>[Title to come]</h3><div class="placeholder"><b>Placeholder</b> · What happened.</div></li>
+      <li><div class="stamp">Chapter 2</div><h3>[Title to come]</h3><div class="placeholder"><b>Placeholder</b> · What happened.</div></li>
+      <li><div class="stamp">Chapter 3</div><h3>[Title to come]</h3><div class="placeholder"><b>Placeholder</b> · What happened.</div></li>
+    </ol>
+  </section>
+
+  <!-- ============ M3 · 4. RESULTS ============ -->
+  <section id="m3-results" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M3 · Page 4</p>
+    <h2>What the numbers say</h2>
+    <p class="lead">The radio playing a station, and what we measured on the way.</p>
+
+    <h3>The radio working</h3>
+    <div class="media-slot"><b>Video or photo</b> · Video of the radio playing a station through its speaker.</div>
+
+    <h3>Table 4 · Board 1′ soldered, beside M2 on the breadboard</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Supply current (mA)</th><th>Rail (V)</th><th>V<sub>C1</sub> (V)</th><th>V<sub>C2</sub>, TP2 (V)</th><th>LEVEL at rest (V)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">M2, on the breadboard</th><td>2.13</td><td>3.67</td><td>1.27</td><td>1.21</td><td>0.85</td></tr>
+          <tr><th scope="row">M3, soldered</th><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Table 5 · The audio board’s gain at 1 kHz, through the test divider</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Generator (V)</th><th>At the board (mV)</th><th>Speaker (V)</th><th>Gain</th><th>Gain (dB)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hand</th><td>1</td><td>≈ 1.0</td><td>≈ 0.167</td><td>≈ 167</td><td>≈ 44.4</td></tr>
+          <tr><th scope="row">Measured</th><td>1</td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">The gain is the speaker’s amplitude over the amplitude at the board’s header. “At the board” is the generator’s voltage divided by the test divider’s ratio, about 1000. It is calculated, not measured.</p>
+
+    <h3>TP2 with the radio on and the generator off</h3>
+    <div class="media-slot"><b>Video or photo</b> · Scope photo of TP2 showing only noise at every setting of the RF gain control.</div>
+
+    <h3>Table 6 · Stations heard by a window</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tuning capacitor’s setting</th><th>What we heard</th><th>Volume control’s setting</th></tr></thead>
+        <tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ M3 · 5. LESSONS AND NEXT ============ -->
+  <section id="m3-next" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M3 · Page 5</p>
+    <h2>Lessons and what comes next</h2>
+    <div class="placeholder"><b>Placeholder</b> · Lessons from M3, written by the team.</div>
+    <p>
+      Milestone 4 adds a signal meter: four LEDs that climb as you tune into a station, driven by LEVEL, the
+      detector’s DC.
+    </p>
+  </section>
+
+</div>
+
+<div class="panel" id="milestone-4" data-panel>
+
+  <nav class="presets presets-top" aria-label="Milestone 4 sections">
+    <a href="#m4-goal">1 · The goal</a>
+    <a href="#m4-build">2 · Build it</a>
+    <a href="#m4-journey">3 · The journey</a>
+    <a href="#m4-results">4 · Results</a>
+    <a href="#m4-next">5 · Lessons and next</a>
+  </nav>
+
+  <!-- ============ M4 · 1. GOAL ============ -->
+  <section id="m4-goal" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M4 · Page 1</p>
+    <h2>What Milestone 4 is</h2>
+    <p>
+      M3 made the radio speak. Milestone 4 (M4) lets it <em>show</em> how strong a station is: a
+      <strong>signal meter</strong> of four LEDs that climb as you tune into a station. It reads LEVEL, the detector’s
+      DC. With no station LEVEL rests near 1.06 V, and a station lifts it: a weak one by tens of millivolts, a strong
+      one by hundreds.
+    </p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 1000 190" role="img" aria-labelledby="m4blk-t m4blk-d">
+        <title id="m4blk-t">M4 block diagram</title>
+        <desc id="m4blk-d">LEVEL from board 1 prime is smoothed, amplified by 11 above a zero, and compared with four thresholds, each lighting an LED.</desc>
+        <defs>
+          <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#3b2415"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="#3b2415" stroke-width="2.5">
+          <rect x="10"  y="55" width="150" height="70" rx="6"/>
+          <rect x="210" y="55" width="150" height="70" rx="6"/>
+          <rect x="410" y="55" width="170" height="70" rx="6"/>
+          <rect x="630" y="55" width="170" height="70" rx="6"/>
+          <rect x="850" y="55" width="140" height="70" rx="6"/>
+          <line x1="160" y1="90" x2="210" y2="90" marker-end="url(#arr4)"/>
+          <line x1="360" y1="90" x2="410" y2="90" marker-end="url(#arr4)"/>
+          <line x1="580" y1="90" x2="630" y2="90" marker-end="url(#arr4)"/>
+          <line x1="800" y1="90" x2="850" y2="90" marker-end="url(#arr4)"/>
+        </g>
+        <g font-family="Courier Prime, monospace" font-size="14" fill="#3b2415" text-anchor="middle">
+          <text x="85" y="87">LEVEL</text><text x="85" y="107">from board 1′</text>
+          <text x="285" y="87">smoothing</text><text x="285" y="107">100 kΩ · 1 µF</text>
+          <text x="495" y="87">gain of 11</text><text x="495" y="107">above the zero</text>
+          <text x="715" y="87">four comparators</text><text x="715" y="107">ladder of taps</text>
+          <text x="920" y="87">four LEDs</text>
+          <text x="285" y="150" font-style="italic">τ = 0.1 s</text>
+          <text x="495" y="150" font-style="italic">v<tspan font-size="11">M</tspan> = 11 LEVEL − 10 V<tspan font-size="11">Z</tspan></text>
+          <text x="715" y="150" font-style="italic">T<tspan font-size="11">1</tspan> to T<tspan font-size="11">4</tspan>, each about twice the one below</text>
+        </g>
+      </svg>
+      <figcaption>Fig. 4 · M4 in the radio: the meter reads LEVEL and lights one more LED for each threshold the signal passes.</figcaption>
+    </figure>
+
+    <div class="two-col">
+      <div>
+        <h3>A zero, and a gain of 11</h3>
+        <p>A station’s rise on LEVEL is small, so an LM358 amplifies it, but only its distance from a zero, V<sub>Z</sub>, so that the resting level cancels out:</p>
+        <p class="formula">v<sub>M</sub> = 11 LEVEL − 10 V<sub>Z</sub></p>
+        <p>The zero is divided from a red LED’s drop, not from the cells, because the cells fall as they age and every fall would be multiplied by 10 at v<sub>M</sub>. With the LED dropping 1.8 V, the red LED carries (6 − 1.8)/1 kΩ = <b>4.2 mA</b> and V<sub>Z</sub> ranges over <b>0.85 V to 1.42 V</b>. To set v<sub>M</sub> to 0.2 V with LEVEL at 1.06 V, V<sub>Z</sub> = <b>1.146 V</b>.</p>
+        <p class="small">Had the zero been divided straight from the cells, a fall from 6 V to 5 V would have moved V<sub>Z</sub> by about 0.19 V and v<sub>M</sub> by about 1.9 V, far more than the meter’s whole first step.</p>
+      </div>
+      <div>
+        <h3>A ladder of four thresholds</h3>
+        <p>An LM339 holds four comparators. A ladder of five resistors from V+ (68 kΩ, 39 kΩ, 22 kΩ, 10 kΩ, 10 kΩ) sets four thresholds, each about twice the one below. With 6 V across 149 kΩ:</p>
+        <p class="formula">T<sub>1</sub> ≈ <b>0.40 V</b> · T<sub>2</sub> ≈ <b>0.81 V</b> · T<sub>3</sub> ≈ <b>1.69 V</b> · T<sub>4</sub> ≈ <b>3.26 V</b></p>
+        <p>LED k lights when v<sub>M</sub> rises above T<sub>k</sub>. With v<sub>M</sub> resting at 0.2 V, that takes a rise of LEVEL of (T<sub>k</sub> − 0.2 V)/11:</p>
+        <p class="formula"><b>18 mV</b> · <b>55 mV</b> · <b>136 mV</b> · <b>278 mV</b></p>
+      </div>
+    </div>
+    <div class="placeholder"><b>Placeholder</b> · Any part or circuit we changed from the lab sheet: what, to what, and why. Delete this box if none.</div>
+  </section>
+
+  <!-- ============ M4 · 2. BUILD IT ============ -->
+  <section id="m4-build" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M4 · Page 2</p>
+    <h2>Build it yourself</h2>
+    <p class="lead">Press play, or step through. The drawing is the meter’s schematic, placed in the order you build it, ending with the three boards joined.</p>
+
+    <div class="builder" id="m4Builder" aria-label="Step-by-step build animation of the signal meter">
+      <div class="builder-stage">
+        <svg id="m4Svg" viewBox="0 0 1560 520" role="img" aria-label="Layout map of the signal meter, built up step by step"></svg>
+      </div>
+      <div class="builder-caption" aria-live="polite">
+        <p class="builder-count" id="m4Count"></p>
+        <h4 id="m4Title"></h4>
+        <div class="body" id="m4Body"></div>
+      </div>
+      <div class="builder-controls">
+        <button type="button" id="m4Prev">◀ Back</button>
+        <button type="button" id="m4Play">▶ Play</button>
+        <button type="button" id="m4Next">Next ▶</button>
+        <button type="button" id="m4Reset">Restart</button>
+        <div class="builder-dots" id="m4Dots"></div>
+      </div>
+    </div>
+    <p class="small">V+ runs along the top and GND along the bottom. Where a wire crosses another with a small hop, they do not connect.</p>
+
+    <details class="all-steps">
+      <summary>Read all the steps as plain text</summary>
+      <ol id="m4Steps">
+        <li data-cx="">
+          <h4>The signal meter on a board of its own</h4>
+          <div class="body">
+            <p>M2 gave board 1′ a fifth output, LEVEL: the detector’s DC, before OUT’s 1 µF. With no station it rests near 1.06 V, and a station lifts it, a weak one by tens of millivolts, a strong one by hundreds. The meter reads that rise on four LEDs.</p>
+            <ul>
+              <li>It is a zero, a gain and comparators, on a dot board of about 5 cm × 7 cm.</li>
+              <li>It uses three header pins: LEVEL, V+ and GND. The header’s IN and OUT stay unconnected.</li>
+              <li>Solder the header at one edge, then the sockets, not the chips.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="">
+          <h4>The rails, the header and the decoupling</h4>
+          <div class="body">
+            <p>Run V+ along one edge and GND along the other, and bring the three header wires to them: V+, GND and LEVEL. Solder a 0.1 µF across each socket’s supply pins, close to the socket.</p>
+            <ul>
+              <li>LM358: V+ is pin 8 and GND is pin 4.</li>
+              <li>LM339: V+ is pin 3 and GND is pin 12.</li>
+              <li>The meter runs on 6 V, from the audio board’s four cells.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="300">
+          <h4>The zero: a red LED and a divider</h4>
+          <div class="body">
+            <p>A 1 kΩ from V+ feeds a red LED, whose other end goes to GND. From the LED’s top, a 6.8 kΩ, the 10 kΩ zero potentiometer and a 15 kΩ run down to GND. The potentiometer’s wiper is the zero, V<sub>Z</sub>.</p>
+            <ul>
+              <li>The zero is divided from the LED’s drop, not from the cells. The cells fall as they age, and a zero divided from them would fall with them, and every fall would be multiplied by 10 at v<sub>M</sub>. The LED’s drop hardly moves.</li>
+              <li>With the LED dropping 1.8 V: the LED’s current is (6 − 1.8)/1 kΩ = 4.2 mA, and V<sub>Z</sub> ranges from 0.85 V to 1.42 V as the potentiometer turns.</li>
+              <li>The red LED is also the meter’s power light.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="300">
+          <h4>A1: a follower that copies the zero</h4>
+          <div class="body">
+            <p>The LM358’s first op amp, A1, is a follower: its + input (pin 3) takes the wiper, and its output (pin 1) goes back to its − input (pin 2). Its output is V<sub>Z</sub>, now able to drive the next stage without loading the divider.</p>
+          </div>
+        </li>
+        <li data-cx="520">
+          <h4>Smoothing LEVEL</h4>
+          <div class="body">
+            <p>LEVEL goes through a 100 kΩ, with a 1 µF from there to GND: a time constant of 0.1 s.</p>
+            <ul>
+              <li>The sound riding on LEVEL would otherwise flicker the LEDs. The smoothing keeps only its slow changes.</li>
+              <li>Give each change a second when you test: the LEDs follow with a 0.1 s lag.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="520">
+          <h4>A2: a gain of 11 above the zero</h4>
+          <div class="body">
+            <p>A2 is the non-inverting amplifier. The smoothed LEVEL goes to its + input (pin 5). A 10 kΩ from V<sub>Z</sub> to its − input (pin 6) and a 100 kΩ from its output (pin 7) back to the − input set a gain of 1 + 100 kΩ/10 kΩ = 11.</p>
+            <p class="formula">v<sub>M</sub> = 11 LEVEL − 10 V<sub>Z</sub></p>
+            <ul>
+              <li>v<sub>M</sub> is the amplified distance of LEVEL from the zero. Set the zero and v<sub>M</sub> rests low; a station lifts it eleven times as much as it lifts LEVEL.</li>
+              <li>For v<sub>M</sub> = 0.2 V with LEVEL at 1.06 V, the zero must be V<sub>Z</sub> = 1.146 V, inside its range.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="1250">
+          <h4>The ladder: four thresholds</h4>
+          <div class="body">
+            <p>A ladder of five resistors from V+ to GND sets the four thresholds, each about twice the one below: 68 kΩ, 39 kΩ, 22 kΩ, 10 kΩ and 10 kΩ, from the top. The taps T<sub>4</sub> to T<sub>1</sub> are the junctions.</p>
+            <ul>
+              <li>By hand, with 6 V across 149 kΩ: T<sub>1</sub> ≈ 0.40 V, T<sub>2</sub> ≈ 0.81 V, T<sub>3</sub> ≈ 1.69 V and T<sub>4</sub> ≈ 3.26 V.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="1250">
+          <h4>The four comparators</h4>
+          <div class="body">
+            <p>An LM339 holds four comparators. v<sub>M</sub> goes to every − input, and each + input takes its own tap. The comparators' outputs can only pull down: when v<sub>M</sub> rises above T<sub>k</sub>, comparator k’s output pulls low.</p>
+            <ul>
+              <li>Outputs, comparators 1 to 4: pins 2, 1, 14 and 13.</li>
+              <li>Inputs, − then +: pins 4 and 5, 6 and 7, 8 and 9, 10 and 11.</li>
+              <li>The wire carrying v<sub>M</sub> crosses the ladder: it only hops over, it does not connect.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="1250">
+          <h4>The LEDs and their resistors</h4>
+          <div class="body">
+            <p>Each output pulls low and lights its LED from V+ through a 1 kΩ. Each LED’s flat edge, its cathode, faces its comparator’s output.</p>
+            <ul>
+              <li>The LED lights when v<sub>M</sub> is above its tap, so the four LEDs climb as the signal grows.</li>
+              <li>By hand, with v<sub>M</sub> at 0.2 V at rest, the rise of LEVEL that lights each LED is about 18 mV, 55 mV, 136 mV and 278 mV.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="">
+          <h4>Before any power: continuity, then the chips</h4>
+          <div class="body">
+            <p>With the multimeter on continuity, check that V+ does not reach GND. Only then press the chips into their sockets, each notch to its socket’s pin 1.</p>
+          </div>
+        </li>
+        <li data-cx="450">
+          <h4>On its own: a stand-in for LEVEL, and setting the zero</h4>
+          <div class="body">
+            <p>Feed the meter’s header V+ and GND from a supply at 6 V, with its current limit at 50 mA. On a breadboard, build a stand-in for LEVEL: 39 kΩ from 6 V, a 10 kΩ potentiometer, then 10 kΩ to GND, its wiper to the meter’s LEVEL pin.</p>
+            <ul>
+              <li>Measure the red LED’s drop, V<sub>Z</sub> at the zero’s two ends, and the four taps.</li>
+              <li>Set the stand-in to board 1′’s LEVEL at rest, or to 1.06 V, then set the zero so that v<sub>M</sub>, at the LM358’s pin 7, reads 0.2 V.</li>
+              <li>Raise the stand-in slowly and note its voltage at which each LED lights, giving it a second each time. Each rise is that voltage less the rest.</li>
+            </ul>
+          </div>
+        </li>
+        <li data-cx="">
+          <h4>Link the audio board and join the three boards</h4>
+          <div class="body">
+            <p>Link the audio board’s header V+ to its cells' red lead, with a short wire on its underside. Then join the boards with jumper wires: the meter takes LEVEL and GND from board 1′, and V+ from the audio board.</p>
+            <ul>
+              <li>Board 1′’s V+ is never jumpered: it would tie its three cells to four.</li>
+              <li>Keep board 1′ at least 15 cm from the tank, as in M3, and switch both sets of cells on.</li>
+              <li>Tune between two stations and set the zero so that the lowest LED has just gone out. Then tune slowly across the band: the LEDs climb as you tune into a station.</li>
+              <li>At the strongest station, turn the coil about and note the direction that lights the most LEDs.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </details>
+
+<figure class="pinouts"><div><svg viewBox="0 0 300 154" role="img" aria-label="LM358, seen from above"><rect x="108.0" y="26" width="84" height="112" rx="4" fill="#efe1b4" stroke="#3b2415" stroke-width="2.5"/><path d="M140.0 26 a10 10 0 0 0 20 0" fill="none" stroke="#3b2415" stroke-width="2.5"/><circle cx="120.0" cy="44" r="3.5" fill="#3b2415"/><line x1="96.0" y1="44" x2="108.0" y2="44" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="44" x2="204.0" y2="44" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="48" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">1</tspan> out A1</text><text x="210.0" y="48" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">8</tspan> V+</text><line x1="96.0" y1="70" x2="108.0" y2="70" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="70" x2="204.0" y2="70" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="74" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">2</tspan> − A1</text><text x="210.0" y="74" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">7</tspan> out A2</text><line x1="96.0" y1="96" x2="108.0" y2="96" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="96" x2="204.0" y2="96" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="100" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">3</tspan> + A1</text><text x="210.0" y="100" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">6</tspan> − A2</text><line x1="96.0" y1="122" x2="108.0" y2="122" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="122" x2="204.0" y2="122" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="126" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">4</tspan> GND</text><text x="210.0" y="126" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">5</tspan> + A2</text><text x="150.0" y="16" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13" font-weight="700" fill="#3b2415">LM358</text></svg></div><div><svg viewBox="0 0 300 232" role="img" aria-label="LM339, seen from above"><rect x="108.0" y="26" width="84" height="190" rx="4" fill="#efe1b4" stroke="#3b2415" stroke-width="2.5"/><path d="M140.0 26 a10 10 0 0 0 20 0" fill="none" stroke="#3b2415" stroke-width="2.5"/><circle cx="120.0" cy="44" r="3.5" fill="#3b2415"/><line x1="96.0" y1="44" x2="108.0" y2="44" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="44" x2="204.0" y2="44" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="48" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">1</tspan> out C2</text><text x="210.0" y="48" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">14</tspan> out C3</text><line x1="96.0" y1="70" x2="108.0" y2="70" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="70" x2="204.0" y2="70" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="74" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">2</tspan> out C1</text><text x="210.0" y="74" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">13</tspan> out C4</text><line x1="96.0" y1="96" x2="108.0" y2="96" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="96" x2="204.0" y2="96" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="100" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">3</tspan> V+</text><text x="210.0" y="100" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">12</tspan> GND</text><line x1="96.0" y1="122" x2="108.0" y2="122" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="122" x2="204.0" y2="122" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="126" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">4</tspan> − C1</text><text x="210.0" y="126" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">11</tspan> + C4</text><line x1="96.0" y1="148" x2="108.0" y2="148" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="148" x2="204.0" y2="148" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="152" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">5</tspan> + C1</text><text x="210.0" y="152" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">10</tspan> − C4</text><line x1="96.0" y1="174" x2="108.0" y2="174" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="174" x2="204.0" y2="174" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="178" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">6</tspan> − C2</text><text x="210.0" y="178" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">9</tspan> + C3</text><line x1="96.0" y1="200" x2="108.0" y2="200" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="200" x2="204.0" y2="200" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="204" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">7</tspan> + C2</text><text x="210.0" y="204" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">8</tspan> − C3</text><text x="150.0" y="16" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13" font-weight="700" fill="#3b2415">LM339</text></svg></div><figcaption>The two chips from above, each with its notch and dot at pin 1. The LM339 pins are labelled by comparator (C1 to C4): the − input of C1 is pin 4 and its + input is pin 5, and so on, as in step 8.</figcaption></figure>
+
+    <h3>The soldered meter</h3>
+    <div class="media-slot"><b>Video or photo</b> · Photos of the soldered signal meter, from the parts side and from underneath, and the three boards joined.</div>
+
+    <h3>Parts for M4</h3>
+    <div class="table-wrap">
+      <table class="parts">
+        <thead><tr><th>Part</th><th>Value</th><th>Where it goes</th></tr></thead>
+        <tbody>
+<tr><td>Signal-meter board</td><td>dot board of about 5 cm × 7 cm</td><td>solder the header, then the sockets, then the parts</td></tr><tr><td>Header</td><td>male pin header, one five-pin piece</td><td>LEVEL, V+ and GND are used; IN and OUT stay unconnected</td></tr><tr><td>Op amp</td><td>LM358 dual op amp and an 8-pin socket</td><td>A1 the follower, A2 the gain of 11</td></tr><tr><td>Comparators</td><td>LM339 quad comparator and a 14-pin socket</td><td>one comparator per LED</td></tr><tr><td>Red LED</td><td>1</td><td>the reference for the zero, and the power light</td></tr><tr><td>Meter LEDs</td><td>4, any colours</td><td>each from V+ through a 1 kΩ to a comparator output</td></tr><tr><td>Zero</td><td>10 kΩ potentiometer</td><td>between the 6.8 kΩ and the 15 kΩ</td></tr><tr><td>Resistors</td><td>100 kΩ × 2; 68 kΩ, 39 kΩ, 22 kΩ, 15 kΩ, 6.8 kΩ × 1 each; 10 kΩ × 3; 1 kΩ × 5</td><td>smoothing and A2’s feedback; the ladder (68, 39, 22, 10, 10) and the zero (6.8, 15, 10 for A2); the LEDs</td></tr><tr><td>Capacitors</td><td>1 µF; 0.1 µF × 2</td><td>LEVEL’s smoothing; across each socket’s supply pins</td></tr><tr><td>Power</td><td>6 V: the audio board’s four cells, or a supply at 6 V</td><td>the meter takes V+ from the audio board</td></tr><tr><td>Wires</td><td>jumper wires, female at both ends × 3; 1 m of insulated hook-up wire</td><td>LEVEL, V+ and GND; the links on the board</td></tr><tr><td>For the stand-in only</td><td>39 kΩ, 10 kΩ and a 10 kΩ potentiometer, on a breadboard</td><td>a stand-in for LEVEL</td></tr><tr><td>Tools</td><td>soldering iron and stand, solder, damp sponge, side cutters, multimeter</td><td>no scope or generator is needed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">You also need board 1′ and the audio board from M3, and M1’s tank.</p>
+  </section>
+
+  <!-- ============ M4 · 3. JOURNEY ============ -->
+  <section id="m4-journey" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M4 · Page 3</p>
+    <h2>The journey</h2>
+    <div class="placeholder"><b>Placeholder</b> · The story of M4, in order, mistakes included. Chapters to be written by the team.</div>
+    <ol class="timeline">
+      <li><div class="stamp">Chapter 1</div><h3>[Title to come]</h3><div class="placeholder"><b>Placeholder</b> · What happened.</div></li>
+      <li><div class="stamp">Chapter 2</div><h3>[Title to come]</h3><div class="placeholder"><b>Placeholder</b> · What happened.</div></li>
+      <li><div class="stamp">Chapter 3</div><h3>[Title to come]</h3><div class="placeholder"><b>Placeholder</b> · What happened.</div></li>
+    </ol>
+  </section>
+
+  <!-- ============ M4 · 4. RESULTS ============ -->
+  <section id="m4-results" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M4 · Page 4</p>
+    <h2>What the numbers say</h2>
+    <p class="lead">The meter climbing as we tune into a station, and what we measured.</p>
+
+    <h3>The radio working</h3>
+    <div class="media-slot"><b>Video or photo</b> · Video of the LEDs climbing as the radio is tuned into a station.</div>
+
+    <h3>Table 4 · The meter at rest</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Red LED (V)</th><th>V<sub>Z</sub>, lowest (V)</th><th>V<sub>Z</sub>, highest (V)</th><th>T<sub>1</sub> (V)</th><th>T<sub>2</sub> (V)</th><th>T<sub>3</sub> (V)</th><th>T<sub>4</sub> (V)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hand</th><td>1.8</td><td>0.85</td><td>1.42</td><td>0.40</td><td>0.81</td><td>1.69</td><td>3.26</td></tr>
+          <tr><th scope="row">Measured</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">The hand value of the red LED’s drop is the lab sheet’s 1.8 V, taken, not calculated.</p>
+
+    <h3>Table 5 · The rise of LEVEL that lights each LED, from the stand-in</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>LED 1 (mV)</th><th>LED 2 (mV)</th><th>LED 3 (mV)</th><th>LED 4 (mV)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hand</th><td>18</td><td>55</td><td>136</td><td>278</td></tr>
+          <tr><th scope="row">Measured</th><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Table 6 · Stations on the meter</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tuning capacitor’s setting</th><th>LEDs lit</th><th>LEVEL (V)</th><th>What we heard</th></tr></thead>
+        <tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+    </div>
+    <p>The coil’s direction that lights the most LEDs: <span class="blank"></span></p>
+  </section>
+
+  <!-- ============ M4 · 5. LESSONS AND NEXT ============ -->
+  <section id="m4-next" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">M4 · Page 5</p>
+    <h2>Lessons and what comes next</h2>
+    <div class="placeholder"><b>Placeholder</b> · Lessons from M4, written by the team.</div>
+    <div class="placeholder"><b>Placeholder</b> · What comes next.</div>
+  </section>
+
+</div>
+
 </main>
 
 <footer>
@@ -750,7 +1381,7 @@
   <p>Built by hand, wire by wire. · <a href="#top">Back to the top ↑</a></p>
 </footer>
 
-<script src="script.js?v=20261120"></script>
-<script src="builder.js?v=20261120"></script>
+<script src="script.js?v=20261219"></script>
+<script src="builder.js?v=20261219"></script>
 </body>
 </html>

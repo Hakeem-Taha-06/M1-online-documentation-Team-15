@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222c">
+  <link rel="stylesheet" href="style.css?v=20261222f">
   <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -24,13 +24,148 @@
 
 <!-- ============ MILESTONE TABS ============ -->
 <nav class="tabs" id="tabs" aria-label="Milestones">
+  <a href="#start" data-tab="start">Start<span class="lg"> here</span></a>
   <a href="#milestone-1" data-tab="milestone-1">M<span class="lg">ilestone </span>1<span class="sub"> · Tuner and detector</span></a>
   <a href="#milestone-2" data-tab="milestone-2">M<span class="lg">ilestone </span>2<span class="sub"> · Amplifier</span></a>
   <a href="#milestone-3" data-tab="milestone-3">M<span class="lg">ilestone </span>3<span class="sub"> · Speaker</span></a>
   <a href="#milestone-4" data-tab="milestone-4">M<span class="lg">ilestone </span>4<span class="sub"> · Signal meter</span></a>
+  <a href="#finale" data-tab="finale">The<span class="lg"> finale</span></a>
 </nav>
 
 <main>
+
+<!-- ################################################################ -->
+<!-- ###################   START HERE   ############################# -->
+<!-- ################################################################ -->
+<div class="panel" id="start" data-panel>
+
+  <nav class="presets presets-top" aria-label="Start here sections">
+    <a href="#start-hello">1 · Welcome</a>
+    <a href="#start-map">2 · The radio in blocks</a>
+    <a href="#start-how">3 · How to read this</a>
+  </nav>
+
+  <section id="start-hello" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">Start · Page 1</p>
+    <h2>Welcome to our radio</h2>
+    <p class="lead">
+      We built a medium-wave AM radio from scratch for ELEG103, starting with winding the coil by hand.
+      This guide tells how we did it, one milestone at a time: what we built, how you can build it
+      yourself, what went wrong, and what we measured.
+    </p>
+    <p>
+      It is a tuned radio-frequency receiver. A coil and a capacitor pick one station out of the air, two transistor
+      stages amplify it, a diode takes the sound out of the carrier, a chip drives a speaker, and four LEDs show how
+      strong the station is. It is also the story of a radio that worked beautifully when it wanted to, and filled
+      the room with hiss when it did not.
+    </p>
+
+    <div class="gallery">
+      <figure>
+        <img src="images/box-closed-front.jpeg" width="1600" height="900" loading="lazy"
+             alt="The finished radio in its white cardboard box, with the round speaker and two potentiometer knobs on the front">
+        <figcaption>The finished radio in its box: the speaker, and the two potentiometers for gain and volume.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/box-open-top-view.jpeg" width="1600" height="900" loading="lazy"
+             alt="The radio with the roof removed, showing the audio board and the signal meter board on the shelf">
+        <figcaption>With the roof off: the audio board and the signal meter.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="video-fig">
+      <video controls preload="none" playsinline width="850" height="478" src="images/m3-first-sound-trimmed.mp4"></video>
+      <figcaption>The first time the soldered radio spoke, at Ziyad's house.</figcaption>
+    </figure>
+
+  </section>
+
+  <section id="start-map" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">Start · Page 2</p>
+    <h2>The radio in blocks</h2>
+    <p class="lead">Every milestone adds one piece, and each piece does one job.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 1000 260" role="img" aria-labelledby="startblk-t startblk-d">
+        <title id="startblk-t">The whole radio</title>
+        <desc id="startblk-d">Waves from the air enter the tuned circuit, then the RF gain, then the detector, then the audio amplifier and the speaker. From the detector a line called LEVEL goes down to the signal meter.</desc>
+        <defs>
+          <marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#3b2415"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="#3b2415" stroke-width="2.5">
+          <rect x="10"  y="40" width="150" height="70" rx="6"/>
+          <rect x="210" y="40" width="150" height="70" rx="6"/>
+          <rect x="410" y="40" width="150" height="70" rx="6"/>
+          <rect x="610" y="40" width="150" height="70" rx="6"/>
+          <rect x="810" y="40" width="150" height="70" rx="6"/>
+          <rect x="410" y="170" width="150" height="70" rx="6"/>
+          <line x1="160" y1="75" x2="210" y2="75" marker-end="url(#arrS)"/>
+          <line x1="360" y1="75" x2="410" y2="75" marker-end="url(#arrS)"/>
+          <line x1="560" y1="75" x2="610" y2="75" marker-end="url(#arrS)"/>
+          <line x1="760" y1="75" x2="810" y2="75" marker-end="url(#arrS)"/>
+          <line x1="485" y1="110" x2="485" y2="170" marker-end="url(#arrS)"/>
+        </g>
+        <g font-family="Courier Prime, monospace" font-size="14" fill="#3b2415" text-anchor="middle">
+          <text x="85" y="70">tuned circuit</text><text x="85" y="92" font-style="italic">M1</text>
+          <text x="285" y="70">RF gain</text><text x="285" y="92" font-style="italic">M2</text>
+          <text x="485" y="70">detector</text><text x="485" y="92" font-style="italic">M1 and M2</text>
+          <text x="685" y="70">audio amplifier</text><text x="685" y="92" font-style="italic">M3</text>
+          <text x="885" y="70">speaker</text><text x="885" y="92" font-style="italic">M3</text>
+          <text x="485" y="200">signal meter</text><text x="485" y="222" font-style="italic">M4</text>
+          <text x="535" y="145" text-anchor="start" font-style="italic">LEVEL</text>
+        </g>
+      </svg>
+      <figcaption>The whole radio: a station goes in at the left, sound comes out at the right, and the meter reads the detector's level.</figcaption>
+    </figure>
+
+    <div class="cards">
+      <a class="card" href="#milestone-1">
+        <span class="stamp">Milestone 1</span>
+        <h3>Tuner and detector</h3>
+        <p>A coil wound by hand and a tuning capacitor pick one frequency. A diode follows the signal's peaks.</p>
+      </a>
+      <a class="card" href="#milestone-2">
+        <span class="stamp">Milestone 2</span>
+        <h3>Amplifier</h3>
+        <p>Two transistor stages multiply the station before the detector, so a weak one rises above the diode's dead zone.</p>
+      </a>
+      <a class="card" href="#milestone-3">
+        <span class="stamp">Milestone 3</span>
+        <h3>Speaker</h3>
+        <p>Everything moves to solder, and an audio chip gives the radio a voice for the first time.</p>
+      </a>
+      <a class="card" href="#milestone-4">
+        <span class="stamp">Milestone 4</span>
+        <h3>Signal meter</h3>
+        <p>Four LEDs climb as you tune into a station, to show where in the faculty the signal is good.</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="start-how" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">Start · Page 3</p>
+    <h2>How to read this guide</h2>
+    <ul class="lessons">
+      <li><b>Each milestone has the same five pages:</b> the goal, how to build it, the journey (what really happened), the results, and the lessons. From Milestone 2 on, the build page has a step-by-step animation.</li>
+      <li><b>Want to build it yourself?</b> Read the goal and build pages, and keep the parts lists.</li>
+      <li><b>Want the story?</b> Read the journey pages. They include the mistakes.</li>
+      <li><b>The finale</b> gathers everything that went wrong in one place, says what we would do differently, and says thank you to the people who made the radio possible.</li>
+    </ul>
+    <div class="callout">
+      <strong>A note on the numbers.</strong>
+      The labs closed on us, the radio kept getting stuck in its hiss, and a laptop with our simulations died, so some
+      tables are shorter than the lab sheets asked. We show the numbers we trust and say so where we have none.
+    </div>
+    <p class="next-wrap"><a class="next-btn" href="#milestone-1">Begin with Milestone 1 <span aria-hidden="true">→</span></a></p>
+  </section>
+
+</div>
+
 
 <!-- ################################################################ -->
 <!-- ###################   MILESTONE 1   ############################ -->
@@ -311,6 +446,7 @@
       Those are the next milestones, and each gets its own tab at the top of this page, starting with
       <a href="#milestone-2">Milestone 2</a>.
     </p>
+    <p class="next-wrap"><a class="next-btn" href="#milestone-2">Next: Milestone 2 · Amplifier <span aria-hidden="true">→</span></a></p>
   </section>
 
 </div>
@@ -714,6 +850,7 @@
       Milestone 3 brings the soldering, and the five-pin header that will carry IN, OUT,
       LEVEL, V+ and GND.
     </p>
+    <p class="next-wrap"><a class="next-btn" href="#milestone-3">Next: Milestone 3 · Speaker <span aria-hidden="true">→</span></a></p>
   </section>
 
 </div>
@@ -1104,6 +1241,7 @@
       Milestone 4 adds a signal meter: four LEDs that climb as you tune into a station, driven by LEVEL, the
       detector’s DC.
     </p>
+    <p class="next-wrap"><a class="next-btn" href="#milestone-4">Next: Milestone 4 · Signal meter <span aria-hidden="true">→</span></a></p>
   </section>
 
 </div>
@@ -1522,6 +1660,174 @@
       M4 is the last milestone, so there is no next circuit. What remains is to look back at everything that went wrong,
       and right, on the way to a radio that talks.
     </p>
+    <p class="next-wrap"><a class="next-btn" href="#finale">The finale: what went wrong, and thank you <span aria-hidden="true">→</span></a></p>
+  </section>
+
+</div>
+
+<!-- ################################################################ -->
+<!-- ###################   THE FINALE   ############################# -->
+<!-- ################################################################ -->
+<div class="panel" id="finale" data-panel>
+
+  <nav class="presets presets-top" aria-label="Finale sections">
+    <a href="#fin-result">1 · The result</a>
+    <a href="#fin-wrong">2 · What went wrong</a>
+    <a href="#fin-next-time">3 · Next time</a>
+    <a href="#fin-thanks">4 · Thank you</a>
+    <a href="#fin-end">5 · The end</a>
+  </nav>
+
+  <section id="fin-result" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">Finale · Page 1</p>
+    <h2>The result</h2>
+    <p class="lead">
+      A radio that we wound, soldered and boxed ourselves. It picked up two stations clearly, played them through a speaker,
+      and lit four LEDs to show how strong a signal was. It also hissed on the very last day, as radios do.
+    </p>
+
+    <div class="gallery">
+      <figure>
+        <img src="images/box-closed-side.jpeg" width="1600" height="900" loading="lazy"
+             alt="The finished radio box from the side">
+        <figcaption>The finished radio, closed.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/box-door-off-inside.jpeg" width="1600" height="900" loading="lazy"
+             alt="Inside the box: the hand-wound coil, the cell holder and the boards under the shelf">
+        <figcaption>Inside: the hand-wound coil, the cells, and the boards.</figcaption>
+      </figure>
+    </div>
+
+    <h3>The numbers we trust</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>What</th><th>Predicted by hand</th><th>Measured</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tank at 819 kHz (M1)</th><td>about 130 pF needed</td><td>scope read 819.7 kHz at TP1, generator 819.4 kHz</td></tr>
+          <tr><th scope="row">Board 1′ supply current (M2)</th><td>2.17 mA</td><td>2.13 mA</td></tr>
+          <tr><th scope="row">Rail after the 220 Ω (M2)</th><td>3.9 V</td><td>3.67 V</td></tr>
+          <tr><th scope="row">Gain from IN to TP2 at 1 MHz (M2)</th><td>at most about 7,200</td><td>885</td></tr>
+          <tr><th scope="row">Detector, generator at 1.034 V (M2)</th><td>none</td><td>TP2 898 mV, TP3 up by 674 mV</td></tr>
+          <tr><th scope="row">Loop distance for a 20 mV rise (M2)</th><td>M1 alone: a few cm</td><td>7 cm with board 1′</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      The tables are shorter than the lab sheets asked for. The Qucs-S results went with a laptop, the M1 band sweep never happened,
+      and the bench tables for M3 and M4 stayed empty while we fought to make the radio speak. Every measured number above
+      was read from a real instrument, and the milestone pages show where each came from.
+    </p>
+  </section>
+
+  <section id="fin-wrong" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">Finale · Page 2</p>
+    <h2>What went wrong</h2>
+    <p class="lead">
+      Most of our effort in this project went into one thing: making the radio work, and then making it work again. Here
+      is everything that got in the way, with what each thing taught us.
+    </p>
+    <div class="table-wrap">
+      <table class="trouble">
+        <thead><tr><th>Where</th><th>What happened</th><th>What it taught us</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#journey">M1</a></th><td>No shop downtown had a tuning capacitor or thin enamelled wire. A classmate found the capacitor in Nasr City, and the wire came from a motor-repair shop.</td><td>The market is not a catalogue.</td></tr>
+          <tr><th scope="row"><a href="#journey">M1</a></th><td>The scope showed only noise until we flicked the probes to ×10.</td><td>A probe is part of the circuit.</td></tr>
+          <tr><th scope="row"><a href="#journey">M1</a></th><td>The lab closed on us twice, just as we were ready to measure.</td><td>Measuring needs its own booked time.</td></tr>
+          <tr><th scope="row"><a href="#m2-journey">M2</a></th><td>We misjudged the test divider and tried to read 100 µV on a scope.</td><td>Some numbers are calculated, not measured.</td></tr>
+          <tr><th scope="row"><a href="#m2-journey">M2</a></th><td>We forgot to join the grounds, and two sets of readings were useless.</td><td>Join the grounds first.</td></tr>
+          <tr><th scope="row"><a href="#m3-journey">M3</a></th><td>The audio stage played from a phone, but not behind the radio. The fault was the breadboard itself.</td><td>Test each stage alone, and doubt the breadboard.</td></tr>
+          <tr><th scope="row"><a href="#m3-journey">M3</a></th><td>On campus the signal was far weaker than at Ziyad's house in <span lang="ar" dir="rtl">منيا القمح</span>.</td><td>Where you tune matters.</td></tr>
+          <tr><th scope="row"><a href="#m4-journey">M4</a></th><td>Twenty-two tiny pins, and a technician who said no a day before the deadline.</td><td>Count the pins before you promise.</td></tr>
+          <tr><th scope="row"><a href="#m4-journey">M4</a></th><td>On the last day the radio gave only hiss, and no station.</td><td>Test the whole chain before the last day.</td></tr>
+          <tr><th scope="row">All</th><td>Hakeem's laptop broke down, and the simulation files went with it.</td><td>Write results down when you get them, and back up your files.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="fin-next-time" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">Finale · Page 3</p>
+    <h2>What we would do differently</h2>
+    <ul class="lessons">
+      <li><b>Write every reading in the notebook at the moment we take it.</b> The Qucs-S numbers we "meant to write later" are the ones we lost.</li>
+      <li><b>Book measuring time on its own,</b> and do the measuring before the lab closes, not in the last ten minutes.</li>
+      <li><b>Join the grounds, then check the size of the answer,</b> before trusting any reading.</li>
+      <li><b>Plan the soldering the day the milestone is assigned.</b> A paper plan, a technician asked early, and the boards done a week before the deadline.</li>
+      <li><b>Run the whole chain early,</b> every few days, so that a moody radio is found long before the last evening.</li>
+      <li><b>Back up everything,</b> in two places.</li>
+    </ul>
+  </section>
+
+  <section id="fin-thanks" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">Finale · Page 4</p>
+    <h2>Thank you</h2>
+    <p class="lead">A radio is built by a team of three, and by a lot of people who are not on the cover page.</p>
+
+    <ul class="thanks">
+      <li>
+        <h3>Dr. Asem Alaa</h3>
+        <p>
+          For a course built in careful phases, with real applications in every task: a tuner, an amplifier, a speaker and a meter,
+          each one a step we could take. And for his mercy and generosity with the grades :)
+        </p>
+      </li>
+      <li>
+        <h3>Our classmate Mostafa Hani</h3>
+        <p>
+          He brought the components for the whole class before each lab, going downtown every time. When a part could not be found
+          he went to other places to look for it, and for one rare component he placed an online order from Alexandria for the whole
+          class, on his own. May Allah bless him.
+        </p>
+      </li>
+      <li>
+        <h3>Uncle Islam (<span lang="ar" dir="rtl">عمو إسلام</span>)</h3>
+        <p>
+          The technician in Banha who looked at our M4 board, told us honestly that it was too hard, and sent us back to our own soldering
+          iron. He was right, and we got there in the end.
+        </p>
+      </li>
+      <li>
+        <h3>Uncle Gamil (<span lang="ar" dir="rtl">عم جميل</span>) and Uncle Gomaa (<span lang="ar" dir="rtl">عم جمعة</span>)</h3>
+        <p>The lab workers, who stayed late with us, long after their working hours, while we were working in the labs.</p>
+      </li>
+      <li>
+        <h3>Tant Samah (<span lang="ar" dir="rtl">طنط سماح</span>) and Umm Yousef (<span lang="ar" dir="rtl">أم يوسف</span>)</h3>
+        <p>The department and lab workers, who also stayed late in the department while we worked.</p>
+      </li>
+    </ul>
+
+    <div class="callout">
+      <strong>The late evenings.</strong>
+      Many days during this project we stayed in the labs after Ishaa, and Uncle Gamil, Uncle Gomaa, Tant Samah and Umm Yousef stayed
+      with us to keep the labs open, without, as far as we know, a penny of overtime. Without them there would have been no radio.
+    </div>
+    <p class="next-wrap"><a class="next-btn" href="#fin-end">One last thing <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section id="fin-end" class="page">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <p class="folio">Finale · Page 5</p>
+    <h2>The end</h2>
+    <p>
+      The radio was submitted. But the story has one more sad chapter, and we owe it to the equipment that made the whole project possible.
+    </p>
+    <div class="epitaph">
+      <p class="rip">In loving memory</p>
+      <p class="who">Ziyad's soldering and electronics equipment</p>
+      <p>
+        Lost in the metro on the way home after the submission.
+        It had done its duty, and now it rests in peace, underground.
+      </p>
+    </div>
+    <p>
+      Thank you for reading. Now go and wind a coil.
+    </p>
+    <p class="next-wrap"><a class="next-btn" href="#start">Back to the start <span aria-hidden="true">↑</span></a></p>
   </section>
 
 </div>
@@ -1541,7 +1847,7 @@
   <p>Built by hand, wire by wire. · <a href="#top">Back to the top ↑</a></p>
 </footer>
 
-<script src="script.js?v=20261222c"></script>
-<script src="builder.js?v=20261222c"></script>
+<script src="script.js?v=20261222f"></script>
+<script src="builder.js?v=20261222f"></script>
 </body>
 </html>

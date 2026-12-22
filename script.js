@@ -87,9 +87,12 @@
     show(panel);
 
     if (isPanel || !target) {
+      // The tab bar is sticky, so its own position is wherever we are now. Scroll to the
+      // top of the milestone itself, just under the bar, so each milestone starts at its beginning.
       var bar = document.getElementById('tabs');
-      var top = bar ? bar.getBoundingClientRect().top + window.pageYOffset : 0;
-      window.scrollTo(0, Math.max(0, top - 0));
+      var barH = bar ? bar.offsetHeight : 0;
+      var top = panel.getBoundingClientRect().top + window.pageYOffset - barH;
+      window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'auto' });
     } else {
       target.scrollIntoView();
     }

@@ -620,3 +620,9 @@ td:empty { height: 2.1rem; }
 .pinouts > div { flex: 0 1 320px; min-width: 0; }
 .pinouts svg { width: 100%; height: auto; }
 .pinouts figcaption { flex-basis: 100%; text-align: center; font-size: .85rem; font-style: italic; }
+
+/* ===== Videos ===== */
+.video-fig { max-width: 640px; margin: 1rem auto 1.2rem; padding: .6rem .6rem .4rem; background: #fffaf0; border: 1px solid var(--paper-edge); box-shadow: 0 5px 12px rgba(0,0,0,.25); }
+.video-fig figcaption, .video-gallery figcaption { padding-top: .4rem; font: .8rem/1.4 "Courier Prime", monospace; color: #4a3722; }
+.video-fig video, .video-gallery video { display: block; width: 100%; height: auto; background: #000; }
+.video-gallery { align-items: start; }

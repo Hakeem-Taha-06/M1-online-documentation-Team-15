@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261219">
+  <link rel="stylesheet" href="style.css?v=20261222c">
   <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -258,13 +258,13 @@
     <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
     <p class="folio">Page 3</p>
     <h2>What the numbers say</h2>
-    <p class="lead">Table 4 is calculated by hand. Tables 5 and 6 are laid out and ready for our readings, which are still to come.</p>
+    <p class="lead">Table 4 is calculated by hand. From the bench we kept one clean reading, the one that says the tank works.</p>
 
     <div class="callout">
-      <strong>No readings were taken yet.</strong>
-      Both times we worked on this circuit in the lab, the lab closed just as we were ready to start
-      measuring, so Tables 5 and 6 are still empty. We plan to take these readings while we work on
-      Milestone 2 and add them here.
+      <strong>The short version of the bench.</strong>
+      The lab closed on us just as we were ready to measure, twice, so there is no band sweep and no Q here. What we
+      did catch is the important part: the tank answered the generator with a clean sine at TP1. The rest of the
+      table went home with the lab keys :) We planned to measure it later, but things got out of our hands =;=
     </div>
 
     <h3>Table 4 · Predictions</h3>
@@ -275,32 +275,14 @@
       </table>
     </div>
 
-    <h3>Table 5 · The tank at TP1</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Band low end (kHz)</th><th>Band high end (MHz)</th><th>f₀ at half travel (kHz)</th><th>f<sub>low</sub> (kHz)</th><th>f<sub>high</sub> (kHz)</th><th>Q</th></tr></thead>
-        <tbody><tr>
-          <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
-        </tr></tbody>
-      </table>
-    </div>
-    <p class="small">Half travel is about 150 pF, which predicts f₀ ≈ 761 kHz. Q = f₀ / (f<sub>high</sub> − f<sub>low</sub>).</p>
-
-    <h3>Table 6 · The detector at f₀</h3>
+    <h3>What we measured at TP1</h3>
     <div class="table-wrap narrow">
       <table>
-        <thead><tr><th>Source setting (V)</th><th>TP1 peak (mV)</th><th>TP3 DC (mV)</th></tr></thead>
-        <tbody>
-          <tr><td>0.05</td><td>—</td><td>—</td></tr>
-          <tr><td>0.1</td><td>—</td><td>—</td></tr>
-          <tr><td>0.2</td><td>—</td><td>—</td></tr>
-          <tr><td>0.3</td><td>—</td><td>—</td></tr>
-          <tr><td>0.5</td><td>—</td><td>—</td></tr>
-          <tr><td>1</td><td>—</td><td>—</td></tr>
-        </tbody>
+        <thead><tr><th>Generator setting (kHz)</th><th>Frequency read by the scope at TP1 (kHz)</th></tr></thead>
+        <tbody><tr><td>819.4</td><td>819.7</td></tr></tbody>
       </table>
     </div>
-    <p class="small">The weakest settings may show almost nothing at TP3 because of the diode's dead zone.</p>
+    <p class="small">The scope's frequency read-out agrees with the generator to within 0.3 kHz, and the trace in the journey's photo is a clean sine, as the tuned circuit should give.</p>
   </section>
 
   <!-- ============ 4. LESSONS ============ -->
@@ -644,7 +626,7 @@
         <p>
           The next day we repeated the measurements, but this time we forgot to connect the grounds together: the
           generator, the scope and the board must all share one. Without that, the readings mean nothing, so the
-          second set is wrong too. Two attempts, two sets of AC readings we cannot use.
+          second set is wrong too. Two attempts, two sets of AC readings we cannot use. A later attempt, with every ground joined and the divider understood, finally gave numbers that made sense, and those are the ones in the results.
         </p>
         <p>
           We also did not try the optional listening step: it needs earphones, a powered speaker or a laptop's
@@ -659,7 +641,8 @@
     <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
     <p class="folio">M2 · Page 4</p>
     <h2>What the numbers say</h2>
-    <p class="lead">Predictions by hand and in Qucs-S, and what we measured on the board.</p>
+    <p class="lead">Predictions by hand, and what we measured on the board.</p>
+    <p class="small">Below you get the Qucs-S schematic we simulated, but not what it said. We meant to write the Qucs-S readings down later and forgot, until the simulation files were lost when Hakeem's laptop broke down. It was our bad -.:.- The 0.05 V row of Table 6 is also missing, because 50 µV is too small for the scope to see. Everything else is straight from our notebook.</p>
 
     <h3>The Qucs-S circuit</h3>
     <figure class="gallery one">
@@ -674,7 +657,6 @@
         <thead><tr><th></th><th>Supply current (mA)</th><th>Rail (V)</th><th>V<sub>C1</sub> (V)</th><th>V<sub>C2</sub>, TP2 (V)</th><th>TP3 at rest (V)</th></tr></thead>
         <tbody>
           <tr><th scope="row">Hand</th><td>2.17</td><td>3.9</td><td>1.76</td><td>1.71</td><td>1.01</td></tr>
-          <tr><th scope="row">Qucs-S</th><td></td><td></td><td></td><td></td><td></td></tr>
           <tr><th scope="row">Measured</th><td>2.13</td><td>3.67</td><td>1.27</td><td>1.21</td><td>0.85</td></tr>
         </tbody>
       </table>
@@ -686,36 +668,35 @@
         <thead><tr><th></th><th>531 kHz</th><th>1 MHz</th><th>1.6 MHz</th></tr></thead>
         <tbody>
           <tr><th scope="row">Hand</th><td colspan="3">at most (−85)² ≈ 7,200; the real gain is lower</td></tr>
-          <tr><th scope="row">Qucs-S</th><td></td><td></td><td></td></tr>
-          <tr><th scope="row">Measured</th><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Measured</th><td>1027</td><td>885</td><td>698</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="small">Measured with the generator at 0.1 V, so IN is about 100 µV. The gain is TP2's amplitude divided by IN, and it falls as the frequency rises, as it should.</p>
 
     <h3>Table 6 · The detector at 1 MHz</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Generator (V)</th><th>IN (µV), calculated</th><th>TP2 amplitude (mV)</th><th>TP3 rise (mV)</th></tr></thead>
         <tbody>
-          <tr><td>0.05</td><td>≈ 50</td><td></td><td></td></tr>
-          <tr><td>0.1</td><td>≈ 100</td><td></td><td></td></tr>
-          <tr><td>0.2</td><td>≈ 200</td><td></td><td></td></tr>
-          <tr><td>0.3</td><td>≈ 300</td><td></td><td></td></tr>
-          <tr><td>0.5</td><td>≈ 500</td><td></td><td></td></tr>
-          <tr><td>1</td><td>≈ 1000</td><td></td><td></td></tr>
+          <tr><td>0.136</td><td>136</td><td>121.1</td><td>44</td></tr>
+          <tr><td>0.2</td><td>200</td><td>183.6</td><td>90</td></tr>
+          <tr><td>0.32</td><td>320</td><td>277.3</td><td>154</td></tr>
+          <tr><td>0.5</td><td>500</td><td>453.1</td><td>304</td></tr>
+          <tr><td>1.034</td><td>1034</td><td>898.4</td><td>674</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">IN is the generator's voltage divided by the divider's ratio of about 1000. It is calculated, not measured. M1's detector needed about a thousand times more signal than this.</p>
+    <p class="small">IN is the generator's voltage divided by the divider's ratio of about 1000. It is calculated, not measured. Our generator settings are not the round numbers of the lab sheet, because we set them by the reading on the scope rather than by the knob. The ratio of TP2 to IN stays near 885, which agrees with Table 5. TP3 rested at 0.716 V during this run, against 0.85 V in Table 4: this radio liked to change its mind between sessions. M1's detector needed about a thousand times more signal than this.</p>
 
     <h3>Table 7 · M1 and M2 on the test loop</h3>
     <div class="table-wrap narrow">
       <table>
-        <thead><tr><th>Tuned to (kHz)</th><th>Loop's distance for a 10 mV rise (cm)</th><th>Potentiometer setting</th></tr></thead>
-        <tbody><tr><td></td><td></td><td></td></tr></tbody>
+        <thead><tr><th>Tuned to (kHz)</th><th>Loop's distance for a 20 mV rise (cm)</th><th>Potentiometer setting</th></tr></thead>
+        <tbody><tr><td>1000</td><td>7</td><td>Fully up (0 Ω)</td></tr></tbody>
       </table>
     </div>
-    <p class="small">With M1 alone the loop had to be a few centimetres from the coil. With board 1′ we expect it to work from much farther away.</p>
+    <p class="small">With M1 alone the loop had to be only a few centimetres from the coil. With board 1′ the radio still answered it at 7 cm.</p>
   </section>
 
   <!-- ============ M2 · 5. LESSONS AND NEXT ============ -->
@@ -813,7 +794,6 @@
         <p>The volume control, the 220 µF and the speaker are the ones from Part A of the lab.</p>
       </div>
     </div>
-    <div class="placeholder"><b>Placeholder</b> · Any part we changed from the lab sheet: which part, to what, and why. Delete this box if none.</div>
   </section>
 
   <!-- ============ M3 · 2. BUILD IT ============ -->
@@ -970,7 +950,14 @@
 <figure class="pinouts"><div><svg viewBox="0 0 300 154" role="img" aria-label="LM386, seen from above"><rect x="108.0" y="26" width="84" height="112" rx="4" fill="#efe1b4" stroke="#3b2415" stroke-width="2.5"/><path d="M140.0 26 a10 10 0 0 0 20 0" fill="none" stroke="#3b2415" stroke-width="2.5"/><circle cx="120.0" cy="44" r="3.5" fill="#3b2415"/><line x1="96.0" y1="44" x2="108.0" y2="44" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="44" x2="204.0" y2="44" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="48" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">1</tspan> gain</text><text x="210.0" y="48" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">8</tspan> gain</text><line x1="96.0" y1="70" x2="108.0" y2="70" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="70" x2="204.0" y2="70" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="74" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">2</tspan> − input</text><text x="210.0" y="74" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">7</tspan> bypass</text><line x1="96.0" y1="96" x2="108.0" y2="96" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="96" x2="204.0" y2="96" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="100" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">3</tspan> + input</text><text x="210.0" y="100" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">6</tspan> supply</text><line x1="96.0" y1="122" x2="108.0" y2="122" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="122" x2="204.0" y2="122" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="126" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">4</tspan> GND</text><text x="210.0" y="126" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">5</tspan> output</text><text x="150.0" y="16" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13" font-weight="700" fill="#3b2415">LM386</text></svg></div><figcaption>The LM386 from above: its notch and dot at pin 1. Pins 1 and 8 take the 10 µF that sets the gain to 200; pin 7 takes a 10 µF to GND; pin 6 is the supply and pin 4 is GND.</figcaption></figure>
 
     <h3>Soldered boards</h3>
-    <div class="media-slot"><b>Video or photo</b> · Photos of the two soldered boards, from the parts side and from underneath, with their headers.</div>
+    <div class="gallery one">
+      <figure>
+        <img src="images/m3-audio-board-solder-side.jpeg" width="1600" height="900" loading="lazy"
+             alt="The back of a soldered M3 board: a green dot board with silver solder joints, a few grey and white jumper wires, and the volume control at the lower right">
+        <figcaption>One of the M3 boards from the back, the soldered side: joints, a couple of jumper wires, and the volume control at the corner.</figcaption>
+      </figure>
+    </div>
+    <div class="media-slot"><b>Photo</b> · The M3 boards from their components side, with their headers.</div>
 
     <h3>Parts for M3</h3>
     <div class="table-wrap">
@@ -1020,7 +1007,12 @@
         <div class="stamp">Chapter 3</div>
         <h3>The surprise</h3>
         <p>This is the soldered radio producing sound for the first time, at Ziyad's house.</p>
-        <div class="media-slot"><b>Video</b> · The radio first producing sound at Ziyad's house.</div>
+        <figure class="video-fig">
+          <video controls preload="metadata" playsinline width="850" height="478" src="images/m3-first-sound-trimmed.mp4">
+            Your browser cannot play this video.
+          </video>
+          <figcaption>The soldered radio producing sound for the first time, at Ziyad's house.</figcaption>
+        </figure>
         <p>
           It was a pleasant surprise. The circuit had been working all along: the problem we could not find on the
           breadboard was the breadboard itself. We were among the first teams to get a radio station through clearly.
@@ -1060,19 +1052,18 @@
     <p class="folio">M3 · Page 4</p>
     <h2>What the numbers say</h2>
     <p class="lead">The radio playing a station, and what we measured on the way.</p>
+    <p class="small">Honestly, M3 was a story more than a spreadsheet. When the radio was talking we were busy listening, and when it started to hiss we were busy begging it to continue, so most of our notebook stayed blank. Below is what we do have.</p>
 
     <h3>The radio working</h3>
-    <div class="media-slot"><b>Video</b> · The radio playing a station through its speaker.</div>
-
-    <h3>Table 4 · Board 1′ soldered, beside M2 on the breadboard</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th></th><th>Supply current (mA)</th><th>Rail (V)</th><th>V<sub>C1</sub> (V)</th><th>V<sub>C2</sub>, TP2 (V)</th><th>LEVEL at rest (V)</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">M2, on the breadboard</th><td>2.13</td><td>3.67</td><td>1.27</td><td>1.21</td><td>0.85</td></tr>
-          <tr><th scope="row">M3, soldered</th><td></td><td></td><td></td><td></td><td></td></tr>
-        </tbody>
-      </table>
+    <div class="gallery video-gallery">
+      <figure>
+        <video controls preload="metadata" playsinline width="1080" height="1080" src="images/campus-stairs-week-before.mp4"></video>
+        <figcaption>On the outside stairs by the floor 1 lab, a week before the final submission.</figcaption>
+      </figure>
+      <figure>
+        <video controls preload="metadata" playsinline width="478" height="850" src="images/campus-stairs-2days-before-b.mp4"></video>
+        <figcaption>The same spot, two days before the final submission.</figcaption>
+      </figure>
     </div>
 
     <h3>Table 5 · The audio board’s gain at 1 kHz, through the test divider</h3>
@@ -1081,22 +1072,18 @@
         <thead><tr><th></th><th>Generator (V)</th><th>At the board (mV)</th><th>Speaker (V)</th><th>Gain</th><th>Gain (dB)</th></tr></thead>
         <tbody>
           <tr><th scope="row">Hand</th><td>1</td><td>≈ 1.0</td><td>≈ 0.167</td><td>≈ 167</td><td>≈ 44.4</td></tr>
-          <tr><th scope="row">Measured</th><td>1</td><td></td><td></td><td></td><td></td></tr>
         </tbody>
       </table>
     </div>
     <p class="small">The gain is the speaker’s amplitude over the amplitude at the board’s header. “At the board” is the generator’s voltage divided by the test divider’s ratio, about 1000. It is calculated, not measured.</p>
 
-    <h3>TP2 with the radio on and the generator off</h3>
-    <div class="media-slot"><b>Video or photo</b> · Scope photo of TP2 showing only noise at every setting of the RF gain control.</div>
-
     <h3>Table 6 · Stations heard</h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Tuning capacitor's setting</th><th>What we heard</th><th>Volume control's setting</th></tr></thead>
+        <thead><tr><th>Tuning capacitor's setting</th><th>What we heard</th></tr></thead>
         <tbody>
-          <tr><td>Mark 1</td><td>Holy Quran Radio (<span lang="ar" dir="rtl">إذاعة القرآن الكريم</span>): strong signal, clear sound</td><td></td></tr>
-          <tr><td>Mark 2</td><td>Voice of the Arabs (<span lang="ar" dir="rtl">صوت العرب</span>): weaker signal</td><td></td></tr>
+          <tr><td>Mark 1</td><td>Holy Quran Radio (<span lang="ar" dir="rtl">إذاعة القرآن الكريم</span>): strong signal, clear sound</td></tr>
+          <tr><td>Mark 2</td><td>Voice of the Arabs (<span lang="ar" dir="rtl">صوت العرب</span>): weaker signal</td></tr>
         </tbody>
       </table>
     </div>
@@ -1193,7 +1180,6 @@
         <p class="formula"><b>18 mV</b> · <b>55 mV</b> · <b>136 mV</b> · <b>278 mV</b></p>
       </div>
     </div>
-    <div class="placeholder"><b>Placeholder</b> · Any part or circuit we changed from the lab sheet: what, to what, and why. Delete this box if none.</div>
   </section>
 
   <!-- ============ M4 · 2. BUILD IT ============ -->
@@ -1350,7 +1336,30 @@
 <figure class="pinouts"><div><svg viewBox="0 0 300 154" role="img" aria-label="LM358, seen from above"><rect x="108.0" y="26" width="84" height="112" rx="4" fill="#efe1b4" stroke="#3b2415" stroke-width="2.5"/><path d="M140.0 26 a10 10 0 0 0 20 0" fill="none" stroke="#3b2415" stroke-width="2.5"/><circle cx="120.0" cy="44" r="3.5" fill="#3b2415"/><line x1="96.0" y1="44" x2="108.0" y2="44" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="44" x2="204.0" y2="44" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="48" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">1</tspan> out A1</text><text x="210.0" y="48" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">8</tspan> V+</text><line x1="96.0" y1="70" x2="108.0" y2="70" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="70" x2="204.0" y2="70" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="74" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">2</tspan> − A1</text><text x="210.0" y="74" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">7</tspan> out A2</text><line x1="96.0" y1="96" x2="108.0" y2="96" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="96" x2="204.0" y2="96" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="100" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">3</tspan> + A1</text><text x="210.0" y="100" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">6</tspan> − A2</text><line x1="96.0" y1="122" x2="108.0" y2="122" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="122" x2="204.0" y2="122" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="126" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">4</tspan> GND</text><text x="210.0" y="126" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">5</tspan> + A2</text><text x="150.0" y="16" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13" font-weight="700" fill="#3b2415">LM358</text></svg></div><div><svg viewBox="0 0 300 232" role="img" aria-label="LM339, seen from above"><rect x="108.0" y="26" width="84" height="190" rx="4" fill="#efe1b4" stroke="#3b2415" stroke-width="2.5"/><path d="M140.0 26 a10 10 0 0 0 20 0" fill="none" stroke="#3b2415" stroke-width="2.5"/><circle cx="120.0" cy="44" r="3.5" fill="#3b2415"/><line x1="96.0" y1="44" x2="108.0" y2="44" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="44" x2="204.0" y2="44" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="48" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">1</tspan> out C2</text><text x="210.0" y="48" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">14</tspan> out C3</text><line x1="96.0" y1="70" x2="108.0" y2="70" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="70" x2="204.0" y2="70" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="74" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">2</tspan> out C1</text><text x="210.0" y="74" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">13</tspan> out C4</text><line x1="96.0" y1="96" x2="108.0" y2="96" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="96" x2="204.0" y2="96" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="100" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">3</tspan> V+</text><text x="210.0" y="100" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">12</tspan> GND</text><line x1="96.0" y1="122" x2="108.0" y2="122" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="122" x2="204.0" y2="122" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="126" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">4</tspan> − C1</text><text x="210.0" y="126" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">11</tspan> + C4</text><line x1="96.0" y1="148" x2="108.0" y2="148" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="148" x2="204.0" y2="148" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="152" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">5</tspan> + C1</text><text x="210.0" y="152" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">10</tspan> − C4</text><line x1="96.0" y1="174" x2="108.0" y2="174" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="174" x2="204.0" y2="174" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="178" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">6</tspan> − C2</text><text x="210.0" y="178" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">9</tspan> + C3</text><line x1="96.0" y1="200" x2="108.0" y2="200" stroke="#3b2415" stroke-width="2.5"/><line x1="192.0" y1="200" x2="204.0" y2="200" stroke="#3b2415" stroke-width="2.5"/><text x="90.0" y="204" text-anchor="end" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">7</tspan> + C2</text><text x="210.0" y="204" font-family="Courier Prime, monospace" font-size="12.5" fill="#3b2415"><tspan font-weight="700">8</tspan> − C3</text><text x="150.0" y="16" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13" font-weight="700" fill="#3b2415">LM339</text></svg></div><figcaption>The two chips from above, each with its notch and dot at pin 1. The LM339 pins are labelled by comparator (C1 to C4): the − input of C1 is pin 4 and its + input is pin 5, and so on, as in step 8.</figcaption></figure>
 
     <h3>The soldered meter</h3>
-    <div class="media-slot"><b>Video or photo</b> · Photos of the soldered signal meter, from the parts side and from underneath, and the three boards joined.</div>
+    <div class="gallery portrait">
+      <figure>
+        <img src="images/m4-meter-parts-side.jpeg" width="900" height="1600" loading="lazy"
+             alt="The signal meter on a brown dot board seen from the parts side: the two chips in their sockets, resistors, a potentiometer and the row of red LEDs, with red, blue and yellow wires">
+        <figcaption>The signal meter from the parts side: the LM339 and LM358 in their sockets, the zero potentiometer, and the LEDs.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/m4-meter-parts-side-2.jpeg" width="900" height="1600" loading="lazy"
+             alt="The signal meter from another angle, with the five red LEDs in a column on the left and the potentiometer at the top">
+        <figcaption>The same board from another angle, with the five red LEDs in a column on the left.</figcaption>
+      </figure>
+    </div>
+    <div class="gallery">
+      <figure>
+        <img src="images/m4-meter-solder-side.jpeg" width="1600" height="900" loading="lazy"
+             alt="The soldered side of the signal meter: many silver joints, orange, blue, red and yellow jumper wires, and the green audio board at the lower right">
+        <figcaption>The soldered side: Seif's marker tracks turned into wire and tin.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/box-open-top-view.jpeg" width="1600" height="900" loading="lazy"
+             alt="The open cardboard box seen from above, with the green audio board and the brown signal meter board on the upper shelf and the speaker and two potentiometer shafts on the front wall">
+        <figcaption>The meter and the audio board on the box's upper shelf, joined by jumper wires, with the roof removed.</figcaption>
+      </figure>
+    </div>
 
     <h3>Parts for M4</h3>
     <div class="table-wrap">
@@ -1369,11 +1378,97 @@
     <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
     <p class="folio">M4 · Page 3</p>
     <h2>The journey</h2>
-    <div class="placeholder"><b>Placeholder</b> · The story of M4, in order, mistakes included. Chapters to be written by the team.</div>
+    <p class="lead">M4 was the smallest circuit of the project and the hardest to solder. It was finished on the very last day, with a radio that had decided to be difficult.</p>
+
     <ol class="timeline">
-      <li><div class="stamp">Chapter 1</div><h3>[Title to come]</h3><div class="placeholder"><b>Placeholder</b> · What happened.</div></li>
-      <li><div class="stamp">Chapter 2</div><h3>[Title to come]</h3><div class="placeholder"><b>Placeholder</b> · What happened.</div></li>
-      <li><div class="stamp">Chapter 3</div><h3>[Title to come]</h3><div class="placeholder"><b>Placeholder</b> · What happened.</div></li>
+      <li>
+        <div class="stamp">Chapter 1</div>
+        <h3>What the meter is for</h3>
+        <p>
+          The last phase is a level meter: four LEDs that tell us whether a station's signal is strong or weak. With it
+          we could find out which places in the faculty receive a good signal, and how to adjust the gain, as Ziyad did in
+          the video from <span lang="ar" dir="rtl">منيا القمح</span>, when he turned the gain between
+          <span lang="ar" dir="rtl">صوت العرب</span> and <span lang="ar" dir="rtl">إذاعة القرآن الكريم</span>.
+          On paper it was simple: a zero, a gain of 11 and four comparators.
+        </p>
+      </li>
+
+      <li>
+        <div class="stamp">Chapter 2</div>
+        <h3>Twenty-two tiny pins</h3>
+        <p>
+          Then we looked at the soldering, and we stared at it for a long time. Two chips, an LM358 with 8 pins and an
+          LM339 with 14, small pins side by side, and a web of connections between them. Every connection needed its own
+          sneaky path on the board, and one careless blob of tin could join two nodes that must never meet.
+        </p>
+      </li>
+
+      <li>
+        <div class="stamp">Chapter 3</div>
+        <h3>Being lazy is hard too</h3>
+        <p>
+          So we threw down our weapons and did what lazy students do: we looked for a technician to solder it for us.
+          It turns out that even being lazy is hard. Uncle Islam (<span lang="ar" dir="rtl">عمو إسلام</span>), a
+          technician in Seif's neighbourhood in Banha, looked at the board and said he could not help us, it was too
+          difficult. He told us that a day before the final submission :)
+        </p>
+      </li>
+
+      <li>
+        <div class="stamp">Chapter 4</div>
+        <h3>Seif does it himself</h3>
+        <p>
+          That left Seif no choice. On the day before the submission he spent half a day planning the soldering,
+          placing the components on the board and drawing the tracks for the connections with his marker. After that he
+          started soldering, with Hakeem's help.
+        </p>
+      </li>
+
+      <li>
+        <div class="stamp">Chapter 5</div>
+        <h3>A box with three sliding parts</h3>
+        <p>
+          On the morning of the submission the radio was not working, but we agreed to finish M4 first. While the
+          soldering went on, Ziyad went off to cut cardboard for the packaging. We brought a new, bigger speaker and
+          designed an over-engineered box of three movable pieces: a door, a roof and a middle shelf. In the end they did
+          not look very good.
+        </p>
+        <div class="gallery">
+          <figure>
+            <img src="images/box-closed-front.jpeg" width="1600" height="900" loading="lazy"
+                 alt="The closed white cardboard box from the front, with a round speaker and two potentiometer shafts on the front wall and cardboard clips along the top edge">
+            <figcaption>The box, closed, from the front: the speaker, the two potentiometers for gain and volume, and the clips that hold the roof.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/box-closed-side.jpeg" width="1600" height="900" loading="lazy"
+                 alt="The closed cardboard box at an angle, showing the front and the side wall with a black square on it">
+            <figcaption>From the side, at an angle.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/box-open-top-view.jpeg" width="1600" height="900" loading="lazy"
+                 alt="The box with the roof removed, showing the two boards on the middle shelf">
+            <figcaption>The roof off: the two boards on the middle shelf.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/box-door-off-inside.jpeg" width="1600" height="900" loading="lazy"
+                 alt="The inside of the box with the door off: the hand-wound coil on the left, the board and the cell holder with AA cells on the lower level, and the shelf above">
+            <figcaption>The door off: the coil, the board and the cells live under the shelf.</figcaption>
+          </figure>
+        </div>
+      </li>
+
+      <li>
+        <div class="stamp">Chapter 6</div>
+        <h3>Until Ishaa</h3>
+        <p>
+          We stayed until the Ishaa prayer trying to bring the radio back to life. Finally we managed to hear
+          “weshshshwishishsh” and the M4 meter responded to it, but we did not hear a single station :(
+        </p>
+        <p>
+          We decided to submit what we had and go home. The radio was complete, it just was not in the mood to talk
+          that day.
+        </p>
+      </li>
     </ol>
   </section>
 
@@ -1382,7 +1477,8 @@
     <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
     <p class="folio">M4 · Page 4</p>
     <h2>What the numbers say</h2>
-    <p class="lead">The meter climbing as we tune into a station, and what we measured.</p>
+    <p class="lead">The meter climbing as we tune into a station, and what we expected.</p>
+    <p class="small">The signal meter was finished at the very end, with the radio hissing and no time left for a measuring session. So the tables below hold our hand calculations, and the bench readings are the ones we owe you.</p>
 
     <h3>The radio working</h3>
     <div class="media-slot"><b>Video or photo</b> · Video of the LEDs climbing as the radio is tuned into a station.</div>
@@ -1393,7 +1489,6 @@
         <thead><tr><th></th><th>Red LED (V)</th><th>V<sub>Z</sub>, lowest (V)</th><th>V<sub>Z</sub>, highest (V)</th><th>T<sub>1</sub> (V)</th><th>T<sub>2</sub> (V)</th><th>T<sub>3</sub> (V)</th><th>T<sub>4</sub> (V)</th></tr></thead>
         <tbody>
           <tr><th scope="row">Hand</th><td>1.8</td><td>0.85</td><td>1.42</td><td>0.40</td><td>0.81</td><td>1.69</td><td>3.26</td></tr>
-          <tr><th scope="row">Measured</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
         </tbody>
       </table>
     </div>
@@ -1405,19 +1500,11 @@
         <thead><tr><th></th><th>LED 1 (mV)</th><th>LED 2 (mV)</th><th>LED 3 (mV)</th><th>LED 4 (mV)</th></tr></thead>
         <tbody>
           <tr><th scope="row">Hand</th><td>18</td><td>55</td><td>136</td><td>278</td></tr>
-          <tr><th scope="row">Measured</th><td></td><td></td><td></td><td></td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>Table 6 · Stations on the meter</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Tuning capacitor’s setting</th><th>LEDs lit</th><th>LEVEL (V)</th><th>What we heard</th></tr></thead>
-        <tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody>
-      </table>
-    </div>
-    <p>The coil’s direction that lights the most LEDs: <span class="blank"></span></p>
+    
   </section>
 
   <!-- ============ M4 · 5. LESSONS AND NEXT ============ -->
@@ -1425,8 +1512,16 @@
     <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
     <p class="folio">M4 · Page 5</p>
     <h2>Lessons and what comes next</h2>
-    <div class="placeholder"><b>Placeholder</b> · Lessons from M4, written by the team.</div>
-    <div class="placeholder"><b>Placeholder</b> · What comes next.</div>
+    <ul class="lessons">
+      <li><b>Count the pins before you promise.</b> Two small chips and a web of connections is a whole day of work, not an evening's. We should have planned the soldering as soon as M4 was assigned.</li>
+      <li><b>Plan the board on paper first.</b> Seif's half day of planning, with the placement and the marker tracks, is what made the soldering possible at all.</li>
+      <li><b>Ask for help early.</b> Uncle Islam's honest answer would have been much more useful a week before the deadline than a day before.</li>
+      <li><b>A radio has moods.</b> The meter worked and the radio hissed, so we proved the last stage but not the whole chain. Test the radio before the last day, not on it.</li>
+    </ul>
+    <p>
+      M4 is the last milestone, so there is no next circuit. What remains is to look back at everything that went wrong,
+      and right, on the way to a radio that talks.
+    </p>
   </section>
 
 </div>
@@ -1446,7 +1541,7 @@
   <p>Built by hand, wire by wire. · <a href="#top">Back to the top ↑</a></p>
 </footer>
 
-<script src="script.js?v=20261219"></script>
-<script src="builder.js?v=20261219"></script>
+<script src="script.js?v=20261222c"></script>
+<script src="builder.js?v=20261222c"></script>
 </body>
 </html>
